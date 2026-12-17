@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VR-клуб NEXUS — виртуальная реальность, PS5 и караоке в Шелехове</title>
+  <meta name="description" content="NEXUS — первый VR-клуб в Шелехове: 4 VR-станции, PlayStation 5, караоке и настольные игры. Дни рождения и аренда клуба для детей и взрослых. Ежедневно 12:00–21:00.">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="VR-клуб NEXUS">
+  <meta property="og:title" content="VR-клуб NEXUS — виртуальная реальность в Шелехове">
+  <meta property="og:description" content="VR, PlayStation 5, караоке и настольные игры. Праздники и аренда клуба для детей и взрослых.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/icons/site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AmusementPark",
+    "name": "VR-клуб NEXUS",
+    "description": "Клуб виртуальной реальности: VR-станции, PlayStation 5, караоке и настольные игры.",
+    "telephone": "+7-983-241-28-16",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Култукский тракт, 14а",
+      "addressLocality": "Шелехов",
+      "addressRegion": "Иркутская область",
+      "postalCode": "666037",
+      "addressCountry": "RU"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 52.2064, "longitude": 104.0898 },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "12:00",
+      "closes": "21:00"
+    },
+    "priceRange": "150–9500 ₽",
+    "sameAs": ["https://t.me/nexusshel", "https://vk.com/nexus138"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a href="#top" class="header__logo" aria-label="NEXUS — на главную">
+        <img src="assets/img/logo.webp" alt="NEXUS" width="600" height="133">
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="#about">О клубе</a></li>
+          <li><a href="#rent">Праздники</a></li>
+          <li><a href="#prices">Цены</a></li>
+          <li><a href="#games">Игры</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+79832412816">+7 (983) 241-28-16</a>
+        <button class="btn btn--primary btn--sm header__cta" type="button" data-booking>Забронировать</button>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-controls="mobile-menu" data-menu-open>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <dialog class="drawer" id="mobile-menu" aria-label="Меню">
+    <div class="drawer__head">
+      <img src="assets/img/logo.webp" alt="NEXUS" width="600" height="133" class="drawer__logo">
+      <button class="icon-btn" type="button" aria-label="Закрыть меню" data-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Мобильная навигация">
+      <ul class="drawer__list">
+        <li><a href="#about" data-close>О клубе</a></li>
+        <li><a href="#rent" data-close>Праздники</a></li>
+        <li><a href="#prices" data-close>Цены</a></li>
+        <li><a href="#games" data-close>Игры</a></li>
+        <li><a href="#faq" data-close>FAQ</a></li>
+        <li><a href="#contacts" data-close>Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="drawer__foot">
+      <a class="drawer__phone" href="tel:+79832412816">+7 (983) 241-28-16</a>
+      <p class="muted">Шелехов, Култукский тракт, 14а<br>Ежедневно 12:00–21:00</p>
+      <button class="btn btn--primary btn--block" type="button" data-booking data-close>Забронировать</button>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="orb orb--blue"></span>
+        <span class="orb orb--violet"></span>
+        <span class="orb orb--pink"></span>
+        <span class="hero__grid"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="chip chip--glow"><span class="chip__dot"></span>Первый VR-клуб в Шелехове</p>
+          <h1 class="hero__title" id="hero-title">
+            Шагни в&nbsp;<span class="gradient-text">виртуальную</span> реальность
+          </h1>
+          <p class="hero__lead">
+            VR-станции, PlayStation&nbsp;5, караоке и&nbsp;настольные игры под одной крышей.
+            Новые эмоции, адреналин и&nbsp;приключения для&nbsp;детей и&nbsp;взрослых.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" type="button" data-booking>
+              Забронировать сеанс
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <a class="btn btn--ghost btn--lg" href="#prices">Смотреть цены</a>
+          </div>
+          <ul class="hero__meta">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Ежедневно 12:00–21:00
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              Култукский тракт, 14а
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__ring" aria-hidden="true"></div>
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-headset-600.avif 600w, assets/img/hero-headset-1000.avif 1000w" sizes="(max-width: 900px) 80vw, 560px">
+            <img class="hero__img" src="assets/img/hero-headset-1000.webp"
+                 srcset="assets/img/hero-headset-600.webp 600w, assets/img/hero-headset-1000.webp 1000w"
+                 sizes="(max-width: 900px) 80vw, 560px"
+                 width="1000" height="1000" alt="Шлем виртуальной реальности" fetchpriority="high">
+          </picture>
+          <div class="float-card float-card--a" aria-hidden="true">
+            <strong>4</strong><span>VR-станции</span>
+          </div>
+          <div class="float-card float-card--b" aria-hidden="true">
+            <strong>PS5</strong><span>3 игровые зоны</span>
+          </div>
+          <div class="float-card float-card--c" aria-hidden="true">
+            <strong>5+</strong><span>лет — уже можно</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Виртуальная реальность</span><i>✦</i><span>PlayStation 5</span><i>✦</i><span>Караоке</span><i>✦</i><span>Настольные игры</span><i>✦</i><span>Дни рождения</span><i>✦</i><span>Турниры</span><i>✦</i>
+          <span>Виртуальная реальность</span><i>✦</i><span>PlayStation 5</span><i>✦</i><span>Караоке</span><i>✦</i><span>Настольные игры</span><i>✦</i><span>Дни рождения</span><i>✦</i><span>Турниры</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">О клубе</p>
+          <h2 class="section-title" id="about-title">NEXUS — первый клуб виртуальной реальности в&nbsp;Шелехове</h2>
+          <p class="section-lead">
+            Здесь можно открыть для себя мир VR и&nbsp;отлично провести время в&nbsp;одиночку,
+            с&nbsp;друзьями или всей семьёй.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="bento__item bento__item--wide" data-reveal>
+            <span class="bento__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M9 18l1.5-3h3L15 18"/><circle cx="7.5" cy="12.5" r="1.5"/><circle cx="16.5" cy="12.5" r="1.5"/></svg>
+            </span>
+            <h3>Много игр</h3>
+            <p>Одиночные и совместные игры в VR и на PlayStation&nbsp;5, а&nbsp;ещё настольные игры для любой компании.</p>
+          </article>
+          <article class="bento__item bento__item--accent" data-reveal>
+            <span class="bento__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+            </span>
+            <h3>Активности</h3>
+            <p>Регулярно проводим турниры и розыгрыши — с нами не заскучаешь.</p>
+          </article>
+          <article class="bento__item bento__item--accent" data-reveal>
+            <span class="bento__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/><path d="M12 7C10 7 7.5 6 7.5 4.2 7.5 3 8.5 2 9.7 2 11.5 2 12 5 12 7zM12 7c2 0 4.5-1 4.5-2.8C16.5 3 15.5 2 14.3 2 12.5 2 12 5 12 7z"/></svg>
+            </span>
+            <h3>Аренда</h3>
+            <p>Проведём день рождения, выпускной или корпоратив — весь клуб будет только вашим.</p>
+          </article>
+          <article class="bento__item bento__item--wide bento__item--age" data-reveal>
+            <div class="bento__big">5+</div>
+            <div>
+              <h3>Для детей и взрослых</h3>
+              <p>Принимаем гостей с&nbsp;5&nbsp;лет. Широкий выбор игр на любой вкус и&nbsp;возраст.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONES ============ -->
+    <section class="section zones" aria-labelledby="zones-title">
+      <div class="container">
+        <div class="section-head section-head--row" data-reveal>
+          <div>
+            <p class="eyebrow">Что внутри</p>
+            <h2 class="section-title" id="zones-title">Новый уровень отдыха</h2>
+          </div>
+          <p class="section-lead">Современные развлечения в&nbsp;комфортной атмосфере — выбирайте зону под настроение.</p>
+        </div>
+
+        <ul class="zones__grid">
+          <li class="zone" data-reveal style="--c: var(--blue)">
+            <span class="zone__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-3l-1.5-2.5h-3L9 17H6a3 3 0 0 1-3-3z"/><path d="M12 6V3"/></svg>
+            </span>
+            <p class="zone__num">4</p>
+            <h3>VR-станции</h3>
+            <p class="muted">Oculus Quest 2</p>
+          </li>
+          <li class="zone" data-reveal style="--c: var(--violet)">
+            <span class="zone__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></svg>
+            </span>
+            <p class="zone__num">3</p>
+            <h3>Игровые зоны</h3>
+            <p class="muted">с PlayStation 5</p>
+          </li>
+          <li class="zone" data-reveal style="--c: var(--pink)">
+            <span class="zone__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="8" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="8" cy="16" r="1.2"/><circle cx="16" cy="16" r="1.2"/></svg>
+            </span>
+            <p class="zone__num">10+</p>
+            <h3>Настольных игр</h3>
+            <p class="muted">для детей и взрослых</p>
+          </li>
+          <li class="zone" data-reveal style="--c: var(--cyan)">
+            <span class="zone__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+            </span>
+            <p class="zone__num">1</p>
+            <h3>Караоке-зона</h3>
+            <p class="muted">для любителей петь</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ RENT ============ -->
+    <section class="section rent" id="rent" aria-labelledby="rent-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Праздники и аренда</p>
+          <h2 class="section-title" id="rent-title">Отметьте по-новому: праздник, где каждый в&nbsp;игре</h2>
+        </div>
+
+        <div class="rent__grid">
+          <article class="event-card" data-reveal>
+            <picture>
+              <source type="image/avif" srcset="assets/img/rent-kids-480.avif 480w, assets/img/rent-kids-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
+              <img src="assets/img/rent-kids-800.webp" srcset="assets/img/rent-kids-480.webp 480w, assets/img/rent-kids-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1200" alt="Дети в VR-шлемах празднуют день рождения" loading="lazy">
+            </picture>
+            <div class="event-card__body">
+              <span class="tag">для детей</span>
+              <h3>Детские дни рождения</h3>
+              <p>Устроим незабываемый праздник: подготовим всё, чтобы создать атмосферу для именинника и&nbsp;его друзей.</p>
+            </div>
+          </article>
+          <article class="event-card" data-reveal>
+            <picture>
+              <source type="image/avif" srcset="assets/img/rent-adults-480.avif 480w, assets/img/rent-adults-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
+              <img src="assets/img/rent-adults-800.webp" srcset="assets/img/rent-adults-480.webp 480w, assets/img/rent-adults-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1200" alt="Взрослые празднуют день рождения в VR-клубе" loading="lazy">
+            </picture>
+            <div class="event-card__body">
+              <span class="tag">для взрослых</span>
+              <h3>Взрослые дни рождения</h3>
+              <p>Устали от однообразных сценариев? Поможем сделать ваш день рождения уникальным и&nbsp;ярким.</p>
+            </div>
+          </article>
+          <article class="event-card" data-reveal>
+            <picture>
+              <source type="image/avif" srcset="assets/img/rent-party-480.avif 480w, assets/img/rent-party-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
+              <img src="assets/img/rent-party-800.webp" srcset="assets/img/rent-party-480.webp 480w, assets/img/rent-party-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1200" alt="Компания друзей играет в VR, PS5 и караоке" loading="lazy">
+            </picture>
+            <div class="event-card__body">
+              <span class="tag">любой повод</span>
+              <h3>Развлекательные мероприятия</h3>
+              <p>PlayStation&nbsp;5 и VR, караоке и&nbsp;настольные игры — развлечения для любого повода и&nbsp;компании.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="rent__cta" data-reveal>
+          <p><strong>Весь клуб — только для вас</strong> от 2 до 4 часов, от&nbsp;5&nbsp;200&nbsp;₽</p>
+          <button class="btn btn--primary" type="button" data-booking="rent">Арендовать клуб</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICES ============ -->
+    <section class="section prices" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow">Прайс-лист</p>
+          <h2 class="section-title" id="prices-title">Честные цены без скрытых платежей</h2>
+        </div>
+
+        <div class="prices__grid">
+          <article class="price-card" data-reveal>
+            <header class="price-card__head">
+              <h3>PlayStation 5</h3>
+              <p>Комфортные игровые места</p>
+            </header>
+            <p class="price-card__desc">Погрузитесь в мир современных игр в наших уютных игровых зонах.</p>
+            <table class="price-table">
+              <caption class="visually-hidden">Цены на PlayStation 5</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">пн–вс</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">60 минут</th><td>200 ₽</td></tr>
+                <tr><th scope="row">120 минут</th><td>350 ₽</td></tr>
+                <tr><th scope="row">240 минут</th><td>650 ₽</td></tr>
+              </tbody>
+            </table>
+            <button class="btn btn--ghost btn--block" type="button" data-booking="ps5">Забронировать</button>
+          </article>
+
+          <article class="price-card price-card--featured" data-reveal>
+            <span class="price-card__badge">Хит</span>
+            <header class="price-card__head">
+              <h3>VR-станция</h3>
+              <p>Большой выбор игр</p>
+            </header>
+            <p class="price-card__desc">Шагните в мир, где границы стираются, а возможности безграничны.</p>
+            <table class="price-table">
+              <caption class="visually-hidden">Цены на VR-станцию</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">пн–пт</th><th scope="col">сб–вс</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">10 минут</th><td>150 ₽</td><td>200 ₽</td></tr>
+                <tr><th scope="row">30 минут</th><td>350 ₽</td><td>400 ₽</td></tr>
+                <tr><th scope="row">60 минут</th><td>650 ₽</td><td>750 ₽</td></tr>
+              </tbody>
+            </table>
+            <button class="btn btn--primary btn--block" type="button" data-booking="vr">Забронировать</button>
+          </article>
+
+          <article class="price-card" data-reveal>
+            <header class="price-card__head">
+              <h3>Аренда клуба</h3>
+              <p>Незабываемые мероприятия</p>
+            </header>
+            <p class="price-card__desc">Ваше идеальное место для впечатлений уже ждёт вас.</p>
+            <table class="price-table">
+              <caption class="visually-hidden">Цены на аренду клуба</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">пн–пт</th><th scope="col">сб–вс</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">120 минут</th><td>5 200 ₽</td><td>6 200 ₽</td></tr>
+                <tr><th scope="row">180 минут</th><td>7 000 ₽</td><td>8 000 ₽</td></tr>
+                <tr><th scope="row">240 минут</th><td>8 500 ₽</td><td>9 500 ₽</td></tr>
+              </tbody>
+            </table>
+            <button class="btn btn--ghost btn--block" type="button" data-booking="rent">Забронировать</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAMES & GALLERY ============ -->
+    <section class="section games" id="games" aria-labelledby="games-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Игры и атмосфера</p>
+          <h2 class="section-title" id="games-title">Найдётся игра для каждого</h2>
+          <p class="section-lead">Подскажем, с чего начать, и&nbsp;подберём игры под возраст и&nbsp;компанию.</p>
+        </div>
+
+        <div class="games__layout">
+          <div class="games__tabs" data-reveal>
+            <div class="tabs" role="tablist" aria-label="Категории игр">
+              <button class="tabs__btn" role="tab" id="tab-vr" aria-controls="panel-vr" aria-selected="true">VR</button>
+              <button class="tabs__btn" role="tab" id="tab-ps" aria-controls="panel-ps" aria-selected="false" tabindex="-1">PlayStation 5</button>
+              <button class="tabs__btn" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" tabindex="-1">Настолки и караоке</button>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" id="panel-vr" aria-labelledby="tab-vr">
+              <ul class="genre-list">
+                <li><b>Ритм-игры</b><span>Режь блоки в такт музыке — лучший старт для новичков</span></li>
+                <li><b>Экшен и шутеры</b><span>Динамичные сражения в одиночку или командой</span></li>
+                <li><b>Хорроры</b><span>Для тех, кто любит пощекотать нервы</span></li>
+                <li><b>Квесты и головоломки</b><span>Исследуй миры и решай загадки</span></li>
+                <li><b>Спорт и симуляторы</b><span>Бокс, полёты, гонки — и это тоже тренировка</span></li>
+              </ul>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="panel-ps" aria-labelledby="tab-ps" hidden>
+              <ul class="genre-list">
+                <li><b>Спорт</b><span>Футбол, хоккей и баскетбол на большом экране</span></li>
+                <li><b>Гонки</b><span>Сразись с друзьями за первое место</span></li>
+                <li><b>Файтинги</b><span>Выясните, кто здесь чемпион</span></li>
+                <li><b>Кооператив</b><span>Игры, которые проходят вместе</span></li>
+                <li><b>Приключения</b><span>Большие сюжетные хиты для неспешной игры</span></li>
+              </ul>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="panel-board" aria-labelledby="tab-board" hidden>
+              <ul class="genre-list">
+                <li><b>Настольные игры</b><span>Более 10 игр — от семейных до стратегий</span></li>
+                <li><b>Игры для компании</b><span>Весело, шумно и понятно с первой партии</span></li>
+                <li><b>Шахматы</b><span>Для любителей подумать</span></li>
+                <li><b>Караоке</b><span>Отдельная зона и микрофоны для любителей петь</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="gallery" data-reveal>
+            <button class="gallery__item gallery__item--tall" type="button" data-lightbox="assets/img/gallery-neon-800.webp" aria-label="Открыть фото: неоновая вывеска в игровой зоне">
+              <picture>
+                <source type="image/avif" srcset="assets/img/gallery-neon-480.avif">
+                <img src="assets/img/gallery-neon-480.webp" width="480" height="640" alt="Неоновая вывеска в игровой зоне клуба" loading="lazy">
+              </picture>
+            </button>
+            <button class="gallery__item" type="button" data-lightbox="assets/img/gallery-vr-800.webp" aria-label="Открыть фото: игра в VR и шахматы">
+              <picture>
+                <source type="image/avif" srcset="assets/img/gallery-vr-480.avif">
+                <img src="assets/img/gallery-vr-480.webp" width="480" height="640" alt="Гости играют в VR и шахматы" loading="lazy">
+              </picture>
+            </button>
+            <button class="gallery__item" type="button" data-lightbox="assets/img/gallery-party-800.webp" aria-label="Открыть фото: празднование дня рождения">
+              <picture>
+                <source type="image/avif" srcset="assets/img/gallery-party-480.avif">
+                <img src="assets/img/gallery-party-480.webp" width="480" height="720" alt="Празднование дня рождения в клубе" loading="lazy">
+              </picture>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__layout">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title" id="faq-title">Частые вопросы</h2>
+          <p class="section-lead">Не нашли ответ? Позвоните нам или напишите в&nbsp;Telegram — подскажем.</p>
+          <a class="btn btn--ghost" href="https://t.me/nexusshel" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+
+        <div class="accordion" data-reveal>
+          <details name="faq" open>
+            <summary>С какого возраста можно играть?</summary>
+            <p>Мы принимаем гостей с 5 лет. Для самых маленьких подберём простые и спокойные игры, а администратор поможет освоиться со шлемом.</p>
+          </details>
+          <details name="faq">
+            <summary>Нужно ли бронировать заранее?</summary>
+            <p>Рекомендуем: так мы гарантированно оставим за вами станцию на нужное время. Особенно это актуально в выходные. Забронировать можно на сайте или по телефону +7 (983) 241-28-16.</p>
+          </details>
+          <details name="faq">
+            <summary>Я никогда не играл в VR. Справлюсь?</summary>
+            <p>Конечно. Перед началом мы проводим короткий инструктаж, помогаем настроить шлем и подбираем игру под ваш опыт. Большинство гостей осваиваются за пару минут.</p>
+          </details>
+          <details name="faq">
+            <summary>Можно ли играть в очках?</summary>
+            <p>Да, шлемы Oculus Quest 2 подходят для большинства очков. Если у вас широкая оправа — предупредите администратора, и мы всё настроим.</p>
+          </details>
+          <details name="faq">
+            <summary>Сколько человек могут играть одновременно?</summary>
+            <p>В клубе 4 VR-станции, 3 игровые зоны с PlayStation 5, караоке и настольные игры — места хватит большой компании. Для праздников удобнее всего арендовать клуб целиком.</p>
+          </details>
+          <details name="faq">
+            <summary>Что входит в аренду клуба?</summary>
+            <p>На время аренды весь клуб только ваш: VR-станции, PlayStation 5, караоке и настольные игры. Аренда — от 2 до 4 часов, цены смотрите в прайс-листе.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALLBACK ============ -->
+    <section class="section callback" aria-labelledby="callback-title">
+      <div class="container">
+        <div class="callback__card" data-reveal>
+          <div class="callback__text">
+            <h2 class="section-title" id="callback-title">Остались вопросы?</h2>
+            <p>Оставьте номер телефона — перезвоним и всё расскажем.</p>
+          </div>
+          <form class="callback__form" data-lead-form="callback" novalidate>
+            <div class="field">
+              <label class="visually-hidden" for="cb-name">Имя</label>
+              <input class="input" id="cb-name" name="name" type="text" placeholder="Ваше имя" autocomplete="given-name" required>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="visually-hidden" for="cb-phone">Телефон</label>
+              <input class="input" id="cb-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required data-phone>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary" type="submit">Перезвоните мне</button>
+            <p class="form-note">Нажимая на кнопку, вы соглашаетесь с&nbsp;<a href="policy.html">политикой конфиденциальности</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTS ============ -->
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="map" id="map" aria-label="Карта: VR-клуб NEXUS, Шелехов, Култукский тракт, 14а">
+        <div class="map__placeholder">
+          <p>Загружаем карту…</p>
+        </div>
+      </div>
+      <div class="container contacts__overlay">
+        <div class="contacts__card" data-reveal>
+          <h2 class="section-title section-title--sm" id="contacts-title">Ждём вас в гости</h2>
+          <ul class="contacts__list">
+            <li>
+              <span class="contacts__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+              <div><p class="muted">Телефон</p><a href="tel:+79832412816">+7 (983) 241-28-16</a></div>
+            </li>
+            <li>
+              <span class="contacts__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <div><p class="muted">Адрес</p><p>Шелехов, Култукский тракт, 14а</p></div>
+            </li>
+            <li>
+              <span class="contacts__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div><p class="muted">Режим работы</p><p>Ежедневно 12:00–21:00</p></div>
+            </li>
+          </ul>
+          <div class="contacts__routes">
+            <a class="btn btn--ghost btn--sm" href="https://2gis.ru/geo/104.0898,52.2064" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+            <a class="btn btn--ghost btn--sm" href="https://yandex.ru/maps/?rtext=~52.2064,104.0898" target="_blank" rel="noopener">Яндекс Карты</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/img/logo-full.webp" alt="NEXUS — клуб виртуальной реальности и консолей" width="600" height="100" loading="lazy">
+        <p class="muted">Первый клуб виртуальной реальности в Шелехове</p>
+      </div>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <a href="#about">О клубе</a>
+        <a href="#rent">Праздники</a>
+        <a href="#prices">Цены</a>
+        <a href="#games">Игры</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <ul class="socials">
+        <li><a href="https://t.me/nexusshel" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5L2.5 11.8l6.2 2.1 2.2 6.6 3.4-4 5.2 4z"/><path d="M8.7 13.9l9.3-6.7-6.9 8.5"/></svg></a></li>
+        <li><a href="https://vk.com/nexus138" target="_blank" rel="noopener" aria-label="ВКонтакте"><span class="socials__vk" aria-hidden="true">VK</span></a></li>
+        <li><a href="https://chat.whatsapp.com/I6ObLHpkSK56GEbAzOVN3n" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 3.1 3z"/><path d="M9 8.6c0 3.3 2.9 6.4 6.3 6.5l1.1-1.4-2-1-.9.8a5 5 0 0 1-2.6-2.6l.8-.9-1-2z"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> VR-клуб NEXUS</p>
+      <a href="policy.html">Политика конфиденциальности</a>
+    </div>
+  </footer>
+
+  <!-- ============ BOOKING DIALOG ============ -->
+  <dialog class="modal" id="booking" aria-labelledby="booking-title">
+    <div class="modal__inner">
+      <button class="icon-btn modal__close" type="button" aria-label="Закрыть" data-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <form class="booking" data-lead-form="booking" novalidate>
+        <h2 class="modal__title" id="booking-title">Бронирование</h2>
+        <p class="muted">Выберите услугу и удобное время — администратор перезвонит для подтверждения.</p>
+
+        <fieldset class="booking__services">
+          <legend class="visually-hidden">Услуга</legend>
+          <label class="service-opt">
+            <input type="radio" name="service" value="vr" checked>
+            <span><b>VR-станция</b><small>от 150 ₽</small></span>
+          </label>
+          <label class="service-opt">
+            <input type="radio" name="service" value="ps5">
+            <span><b>PlayStation 5</b><small>от 200 ₽</small></span>
+          </label>
+          <label class="service-opt">
+            <input type="radio" name="service" value="rent">
+            <span><b>Аренда клуба</b><small>от 5 200 ₽</small></span>
+          </label>
+        </fieldset>
+
+        <div class="booking__row">
+          <div class="field">
+            <label for="bk-date">Дата</label>
+            <input class="input" id="bk-date" name="date" type="date" required>
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="bk-time">Время</label>
+            <select class="input" id="bk-time" name="time" required></select>
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="bk-guests">Гостей</label>
+            <div class="stepper">
+              <button type="button" aria-label="Меньше гостей" data-step="-1">−</button>
+              <input class="input" id="bk-guests" name="guests" type="number" min="1" max="20" value="2" inputmode="numeric">
+              <button type="button" aria-label="Больше гостей" data-step="1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking__row booking__row--2">
+          <div class="field">
+            <label for="bk-name">Имя</label>
+            <input class="input" id="bk-name" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required>
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="bk-phone">Телефон</label>
+            <input class="input" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required data-phone>
+            <p class="field__error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bk-comment">Комментарий <span class="muted">(необязательно)</span></label>
+          <textarea class="input" id="bk-comment" name="comment" rows="2" placeholder="Например: день рождения, 8 детей по 10 лет"></textarea>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен с <a href="policy.html" target="_blank">политикой конфиденциальности</a></span>
+        </label>
+        <p class="field__error" data-consent-error aria-live="polite"></p>
+
+        <button class="btn btn--primary btn--block btn--lg" type="submit">Отправить заявку</button>
+      </form>
+
+      <div class="success" hidden>
+        <div class="success__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+        </div>
+        <h2 class="modal__title" tabindex="-1">Заявка принята!</h2>
+        <p class="success__text muted"></p>
+        <button class="btn btn--ghost" type="button" data-close>Отлично</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фото">
+    <button class="icon-btn lightbox__close" type="button" aria-label="Закрыть" data-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <img alt="">
+  </dialog>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
