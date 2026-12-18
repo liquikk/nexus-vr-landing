@@ -1,13 +1,13 @@
 /**
- * Hero "portal" scene on <canvas>: a glowing ring with a warp-speed starfield
- * flying out of it and a synthwave grid floor rolling towards the viewer.
- * The portal follows the .hero__visual box; the mouse adds a light parallax.
+ * Hero "portal" scene on <canvas>: a glowing ring framing the hero photo,
+ * soft twinkling sparks around it and a synthwave grid floor rolling towards
+ * the viewer. The portal follows the .hero__visual box; the mouse adds a light
+ * parallax (also exposed to CSS as --px / --py for the photo layers).
  * Respects prefers-reduced-motion (draws one still frame) and pauses when the
  * hero is off-screen or the tab is hidden.
  */
 const COLORS = ['#2fe0ff', '#3d8bff', '#a35bff', '#ff3d9a', '#ffffff'];
-const STAR_COUNT = 260;
-const DEPTH = 1000;
+const SPARK_COUNT = 46;
 
 export function initHero() {
   const canvas = document.querySelector('[data-hero-canvas]');
@@ -22,20 +22,19 @@ export function initHero() {
     cx: 0, cy: 0, r: 0, // portal centre and radius (CSS px)
     mx: 0, my: 0, px: 0, py: 0, // mouse target / eased parallax
     t: 0, last: 0, running: false, visible: true,
-    stars: [],
+    sparks: [],
   };
 
-  const spawn = (star, z = DEPTH) => {
-    const a = Math.random() * Math.PI * 2;
-    const d = 0.15 + Math.random() * 0.85;
-    star.x = Math.cos(a) * d;
-    star.y = Math.sin(a) * d;
-    star.z = z;
-    star.pz = z;
-    star.c = COLORS[(Math.random() * COLORS.length) | 0];
-    return star;
-  };
-  for (let i = 0; i < STAR_COUNT; i += 1) state.stars.push(spawn({}, Math.random() * DEPTH));
+  for (let i = 0; i < SPARK_COUNT; i += 1) {
+    state.sparks.push({
+      a: Math.random() * Math.PI * 2, // angle around the ring
+      d: 1.12 + Math.random() * 0.75, // distance in ring radii
+      v: (Math.random() - 0.5) * 0.00012, // angular speed
+      size: 0.6 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      c: COLORS[(Math.random() * COLORS.length) | 0],
+    });
+  }
 
   function measure() {
     const rect = hero.getBoundingClientRect();
@@ -90,35 +89,21 @@ export function initHero() {
     ctx.restore();
   }
 
-  function drawStars(cx, cy, dt) {
-    const speed = 0.18 * dt;
-    const scale = Math.max(state.w, state.h) * 0.55;
-    ctx.lineCap = 'round';
-    for (const s of state.stars) {
-      s.pz = s.z;
-      s.z -= speed * (1.2 + (DEPTH - s.z) / DEPTH * 2.5);
-      if (s.z <= 1) {
-        spawn(s);
-        continue;
-      }
-      const k = scale / s.z;
-      const pk = scale / s.pz;
-      const x = cx + s.x * k * 0.35;
-      const y = cy + s.y * k * 0.35;
-      const px = cx + s.x * pk * 0.3;
-      const py = cy + s.y * pk * 0.3;
-      if (x < -20 || x > state.w + 20 || y < -20 || y > state.h + 20) {
-        spawn(s);
-        continue;
-      }
-      const life = 1 - s.z / DEPTH;
-      ctx.globalAlpha = Math.min(1, life * 1.4) * 0.85;
-      ctx.strokeStyle = s.c;
-      ctx.lineWidth = 0.8 + life * 2.8;
+  function drawSparks(cx, cy, dt) {
+    for (const p of state.sparks) {
+      p.a += p.v * dt;
+      const x = cx + Math.cos(p.a) * p.d * state.r;
+      const y = cy + Math.sin(p.a) * p.d * state.r * 0.92;
+      const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(state.t * 0.0018 + p.phase));
+      ctx.globalAlpha = twinkle * 0.8;
+      ctx.fillStyle = p.c;
       ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(x, y);
-      ctx.stroke();
+      ctx.arc(x, y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = twinkle * 0.18;
+      ctx.beginPath();
+      ctx.arc(x, y, p.size * 4, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -184,8 +169,8 @@ export function initHero() {
     ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
     ctx.clearRect(0, 0, state.w, state.h);
     drawGrid(state.cx - state.px * 10, cy);
-    drawStars(cx, cy, dt);
     drawPortal(cx, cy);
+    drawSparks(cx, cy, dt);
     anchor.style.setProperty('--px', state.px.toFixed(3));
     anchor.style.setProperty('--py', state.py.toFixed(3));
 
@@ -204,8 +189,7 @@ export function initHero() {
   }
 
   function still() {
-    // One static frame for reduced motion: advance the stars a bit first.
-    for (let i = 0; i < 90; i += 1) drawStars(state.cx, state.cy, 16);
+    // One static frame for reduced motion.
     frame(performance.now());
   }
 

@@ -1,94 +1,78 @@
-"""Generates the NEXUS logo SVGs (neon-tube monoline lettering + visor emblem).
+"""Builds the NEXUS logo from the Michroma typeface (SIL OFL 1.1).
 
-Run: python3 design/logo.py   (writes into assets/img and assets/icons)
+Premium-minimal wordmark: wide tracked capitals in white, the X as the only
+accent (brand gradient). The X on its own is the brand mark (favicon).
+Glyph outlines are converted to plain SVG paths, so no font is needed to
+display the logo.
+
+Run: pip install fonttools brotli && python3 design/logo.py
 """
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
 ROOT = Path(__file__).resolve().parent.parent
-BLUE, VIOLET, PINK, CYAN = "#3d8bff", "#9b3dff", "#ff3d9a", "#2fe0ff"
-STROKE = 12
+FONT = ROOT / "design/fonts/michroma-latin-400-normal.woff2"
 
-# Monoline letters on a 64x100 box (stroke centres inset by 6).
-# Paths are generated in absolute coordinates so a userSpaceOnUse gradient
-# flows across the whole word instead of restarting in every letter.
-LETTERS = {
-    "N": lambda x, y: [f"M{x+6} {y+94} V{y+6} L{x+58} {y+94} V{y+6}"],
-    "E": lambda x, y: [f"M{x+58} {y+6} H{x+6} V{y+94} H{x+58}", f"M{x+6} {y+50} H{x+44}"],
-    "U": lambda x, y: [f"M{x+6} {y+6} V{y+68} A26 26 0 0 0 {x+58} {y+68} V{y+6}"],
-    "S": lambda x, y: [f"M{x+58} {y+6} H{x+28} A22 22 0 0 0 {x+28} {y+50} H{x+36} "
-                       f"A22 22 0 0 1 {x+36} {y+94} H{x+6}"],
-}
-ADVANCE = 82
+CAP = 100          # cap height in SVG units
+TRACKING = 0.3     # letter spacing, in cap heights
+WHITE = "#f5f3fb"
+GRADIENT = (
+    '<linearGradient id="nx-x" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#3d8bff"/><stop offset=".5" stop-color="#9b3dff"/>'
+    '<stop offset="1" stop-color="#ff3d9a"/></linearGradient>'
+)
 
 
-def wordmark(x0=0.0, y0=0.0, grad="url(#nx-grad)"):
-    parts = []
-    for i, ch in enumerate("NEXUS"):
-        x, y = x0 + i * ADVANCE, y0
-        if ch == "X":
-            parts.append(f'<path d="M{x+6} {y+6} L{x+58} {y+94}" stroke="{CYAN}"/>'
-                         f'<path d="M{x+58} {y+6} L{x+6} {y+94}" stroke="{PINK}"/>'
-                         f'<circle cx="{x+32}" cy="{y+50}" r="9" fill="#fff" stroke="none"/>')
-        else:
-            parts.extend(f'<path d="{d}" stroke="{grad}"/>' for d in LETTERS[ch](x, y))
-    return "".join(parts)
+def glyphs(text):
+    font = TTFont(FONT)
+    gs, cmap = font.getGlyphSet(), font.getBestCmap()
+    scale = CAP / font["OS/2"].sCapHeight
+    x, out = 0.0, []
+    for ch in text:
+        name = cmap[ord(ch)]
+        pen = SVGPathPen(gs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+        gs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, x, CAP)))
+        bounds = BoundsPen(gs)
+        gs[name].draw(TransformPen(bounds, (scale, 0, 0, -scale, x, CAP)))
+        out.append((ch, pen.getCommands(), bounds.bounds))
+        x += gs[name].width * scale + TRACKING * CAP
+    return out
 
 
-VISOR = ("M22 10 H98 Q114 10 114 26 V50 Q114 66 98 66 H78 L68 54 H52 L42 66 H22 "
-         "Q6 66 6 50 V26 Q6 10 22 10 Z")
-
-
-def emblem(x0=0.0, y0=0.0, s=1.0, grad="url(#nx-grad-bb)"):
-    return (f'<g transform="translate({x0} {y0}) scale({s})" stroke-width="{STROKE / s:.2f}">'
-            f'<path d="{VISOR}" stroke="{grad}"/>'
-            f'<path d="M47 24 L73 46" stroke="{CYAN}"/>'
-            f'<path d="M73 24 L47 46" stroke="{PINK}"/>'
-            f'<circle cx="60" cy="35" r="{6 / s * 0.9:.2f}" fill="#fff" stroke="none"/>'
-            "</g>")
-
-
-def defs(x1, x2):
-    return (f'<defs><linearGradient id="nx-grad" gradientUnits="userSpaceOnUse" x1="{x1}" y1="0" x2="{x2}" y2="0">'
-            f'<stop offset="0" stop-color="{BLUE}"/><stop offset=".5" stop-color="{VIOLET}"/>'
-            f'<stop offset="1" stop-color="{PINK}"/></linearGradient>'
-            f'<linearGradient id="nx-grad-bb" x1="0" y1="0" x2="1" y2="0">'
-            f'<stop offset="0" stop-color="{BLUE}"/><stop offset=".5" stop-color="{VIOLET}"/>'
-            f'<stop offset="1" stop-color="{PINK}"/></linearGradient></defs>')
-
-
-STYLE = f'fill="none" stroke-width="{STROKE}" stroke-linecap="round" stroke-linejoin="round"'
-
-
-def svg(w, h, body, extra=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" {extra}>'
-            f"{body}</svg>\n")
+def svg(view_w, view_h, body, label="NEXUS", vb_x=0.0, vb_y=0.0):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb_x:.1f} {vb_y:.1f} {view_w:.1f} {view_h:.1f}" '
+            f'width="{view_w:.0f}" height="{view_h:.0f}" role="img" aria-label="{label}">{body}</svg>\n')
 
 
 def main():
-    # Horizontal logo: emblem + wordmark. Emblem scaled to the cap height.
-    s = 100 / 76
-    em_w = 120 * s
-    gap = 30
-    word_x = em_w + gap
-    W = round(word_x + 4 * ADVANCE + 64 + 8)
-    H = 112
-    body = defs(word_x, W) + f"<g {STYLE}>" + emblem(0, 6 - 10 * s + 6, s) + wordmark(word_x, 6) + "</g>"
-    (ROOT / "assets/img/logo.svg").write_text(svg(W, H, body, 'role="img" aria-label="NEXUS"'))
+    letters = glyphs("NEXUS")
+    x_min = min(b[0] for *_, b in letters)
+    x_max = max(b[2] for *_, b in letters)
+    paths = "".join(
+        f'<path d="{d}" fill="{"url(#nx-x)" if ch == "X" else WHITE}"/>' for ch, d, _ in letters
+    )
+    width = x_max - x_min
+    (ROOT / "assets/img/logo.svg").write_text(
+        svg(width, CAP, f"<defs>{GRADIENT}</defs>{paths}", vb_x=x_min))
 
-    # Wordmark only.
-    Ww = 4 * ADVANCE + 64 + 8
-    body = defs(0, Ww) + f"<g {STYLE}>" + wordmark(4, 6) + "</g>"
-    (ROOT / "assets/img/logo-wordmark.svg").write_text(svg(Ww, 112, body, 'role="img" aria-label="NEXUS"'))
-
-    # Emblem only (transparent).
-    body = defs(0, 120) + f"<g {STYLE}>" + emblem(0, 0, 1) + "</g>"
-    (ROOT / "assets/img/logo-mark.svg").write_text(svg(120, 76, body, 'role="img" aria-label="NEXUS"'))
-
-    # Favicon: emblem on a dark rounded square.
-    body = (defs(14, 114)
-            + '<rect width="128" height="128" rx="28" fill="#0b0a10"/>'
-            + f'<g {STYLE}>' + emblem(10, 28, 0.9) + "</g>")
-    (ROOT / "assets/icons/favicon.svg").write_text(svg(128, 128, body))
+    # Brand mark: the gradient X centred on a dark rounded square.
+    _, x_path, (bx0, by0, bx1, by1) = letters[2]
+    size, pad = 128, 24
+    k = (size - 2 * pad) / max(bx1 - bx0, by1 - by0)
+    tx = (size - (bx1 - bx0) * k) / 2 - bx0 * k
+    ty = (size - (by1 - by0) * k) / 2 - by0 * k
+    # A matching stroke thickens the thin Michroma X so it stays legible at 16 px.
+    mark = (f'<path d="{x_path}" fill="url(#nx-x)" stroke="url(#nx-x)" stroke-width="{7 / k:.2f}" '
+            f'stroke-linejoin="round" transform="translate({tx:.2f} {ty:.2f}) scale({k:.4f})"/>')
+    (ROOT / "assets/icons/favicon.svg").write_text(
+        svg(size, size, f'<defs>{GRADIENT}</defs><rect width="{size}" height="{size}" rx="28" fill="#0b0a10"/>{mark}'))
+    (ROOT / "assets/img/logo-mark.svg").write_text(
+        svg(size, size, f"<defs>{GRADIENT}</defs>{mark}"))
+    print(f"logo.svg {width:.0f}x{CAP}")
 
 
 if __name__ == "__main__":

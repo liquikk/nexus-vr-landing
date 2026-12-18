@@ -65,7 +65,7 @@
   <header class="header" data-header>
     <div class="container header__inner">
       <a href="#top" class="header__logo" aria-label="NEXUS — на главную">
-        <img src="assets/img/logo.svg" alt="NEXUS" width="588" height="112">
+        <img src="assets/img/logo.svg" alt="NEXUS" width="786" height="100">
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
@@ -92,7 +92,7 @@
   <!-- ============ MOBILE MENU ============ -->
   <dialog class="drawer" id="mobile-menu" aria-label="Меню">
     <div class="drawer__head">
-      <img src="assets/img/logo.svg" alt="NEXUS" width="588" height="112" class="drawer__logo">
+      <img src="assets/img/logo.svg" alt="NEXUS" width="786" height="100" class="drawer__logo">
       <button class="icon-btn" type="button" aria-label="Закрыть меню" data-close>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -132,8 +132,8 @@
             Шагни в&nbsp;<span class="gradient-text">виртуальную</span> реальность
           </h1>
           <p class="hero__lead">
-            VR-станции, PlayStation&nbsp;5, караоке и&nbsp;настольные игры под одной крышей.
-            Новые эмоции, адреналин и&nbsp;приключения для&nbsp;детей и&nbsp;взрослых.
+            4&nbsp;VR-станции, PlayStation&nbsp;5, караоке и&nbsp;настольные игры. Заглядывайте на&nbsp;сеанс
+            от&nbsp;10&nbsp;минут или празднуйте день рождения — весь клуб будет вашим.
           </p>
           <div class="hero__actions">
             <button class="btn btn--primary btn--lg" type="button" data-booking>
@@ -142,20 +142,28 @@
             </button>
             <a class="btn btn--ghost btn--lg" href="#prices">Смотреть цены</a>
           </div>
-          <ul class="hero__meta">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              Ежедневно 12:00–21:00
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-              Култукский тракт, 14а
-            </li>
-          </ul>
+          <dl class="hero__stats">
+            <div>
+              <dt>от 150&nbsp;₽</dt>
+              <dd>10 минут в VR</dd>
+            </div>
+            <div>
+              <dt>5+</dt>
+              <dd>лет — уже можно</dd>
+            </div>
+            <div>
+              <dt>12–21</dt>
+              <dd>ежедневно</dd>
+            </div>
+          </dl>
         </div>
 
         <div class="hero__visual" aria-hidden="true">
-          <img class="hero__mark" src="assets/img/logo-mark.svg" alt="" width="120" height="76">
+          <picture class="hero__photo">
+            <source type="image/avif" srcset="assets/img/hero-player-640.avif 640w, assets/img/hero-player-1000.avif 1000w" sizes="(max-width: 900px) 70vw, 420px">
+            <img src="assets/img/hero-player-1000.webp" srcset="assets/img/hero-player-640.webp 640w, assets/img/hero-player-1000.webp 1000w" sizes="(max-width: 900px) 70vw, 420px" width="1000" height="1000" alt="" fetchpriority="high">
+          </picture>
+          <img class="hero__cutout" src="assets/img/hero-player-cut.webp" width="1000" height="1000" alt="" fetchpriority="high">
           <div class="float-card float-card--a">
             <strong>4</strong><span>VR-станции</span>
           </div>
@@ -163,7 +171,7 @@
             <strong>PS5</strong><span>3 игровые зоны</span>
           </div>
           <div class="float-card float-card--c">
-            <strong>5+</strong><span>лет — уже можно</span>
+            <strong>Праздники</strong><span>под ключ</span>
           </div>
         </div>
       </div>
@@ -552,7 +560,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <img src="assets/img/logo.svg" alt="NEXUS" width="588" height="112" loading="lazy">
+        <img src="assets/img/logo.svg" alt="NEXUS" width="786" height="100" loading="lazy">
         <p class="muted">Первый клуб виртуальной реальности в Шелехове</p>
       </div>
       <nav class="footer__nav" aria-label="Навигация в подвале">
