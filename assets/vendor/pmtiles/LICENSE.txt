@@ -1,0 +1,2 @@
+pmtiles.js — PMTiles for JavaScript, (c) Brandon Liu / Protomaps.
+Licensed under the BSD-3-Clause license: https://github.com/protomaps/PMTiles/blob/main/LICENSE

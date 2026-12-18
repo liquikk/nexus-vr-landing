@@ -29,7 +29,7 @@
 - Доступные вкладки с категориями игр: ARIA-роли и навигация стрелками.
 - FAQ на `<details name>`: в каждый момент открыт только один вопрос, JS для этого не нужен.
 - Карточки праздников — градиентные плитки с крупными неоновыми иконками; вкладки с играми переключают панель с ключевыми цифрами (станции, цены, количество игр).
-- Интерактивная карта на Leaflet с тайлами OpenStreetMap, попиксельно перекрашенными в тёмную чёрно-белую гамму (`js/modules/map-palette.js`): суша почти чёрная, улицы и подписи в оттенках серого, белые ореолы подписей превращаются в тёмную подложку. Цветная только метка клуба. Ключи API не нужны. Карта загружается лениво; если она не загрузилась, остаются кнопки маршрута в 2ГИС и Яндекс Картах.
+- Векторная карта на MapLibre GL: данные OpenStreetMap лежат в самом репозитории — небольшой файл PMTiles с Шелеховым (1,6 МБ), вырезанный из сборки Protomaps скриптом `design/extract_map.py`. Свой тёмный чёрно-белый стиль (`design/map-style.mjs`): тротуары, номера домов и значки трасс скрыты, подписи на русском. Никаких ключей API и сторонних серверов тайлов. Карта загружается лениво; если она не загрузилась, остаются кнопки маршрута в 2ГИС и Яндекс Картах.
 - Мобильное меню в виде выдвижной панели.
 
 **Производительность и SEO**
@@ -57,10 +57,9 @@ js/modules/
   tabs.js             вкладки
   reveal.js           анимации при прокрутке
   hero.js             анимированный портал на canvas
-  map.js              карта (Leaflet + OpenStreetMap)
-  map-palette.js      перекраска тайлов в тёмную ч/б гамму
-assets/               картинки, иконки, шрифты, vendor/leaflet
-design/               сборка логотипа и подготовка фото
+  map.js              векторная карта (MapLibre + PMTiles)
+assets/               картинки, иконки, шрифты, map/ (карта), vendor/ (MapLibre, pmtiles)
+design/               сборка логотипа, стиля и файла карты, подготовка фото
 ```
 
 ## Запуск
@@ -88,7 +87,9 @@ LEAD_ENDPOINT: 'https://example.ru/api/lead',
 ## Графика
 
 ```bash
-pip install fonttools brotli "rembg[cpu]"
+pip install fonttools brotli "rembg[cpu]" pmtiles requests
+python3 design/extract_map.py 20261217.pmtiles           # файл карты Шелехова из сборки Protomaps
+node design/map-style.mjs                                # стиль карты (нужен npm-пакет @protomaps/basemaps)
 python3 design/logo.py                                   # логотип и favicon.svg
 python3 design/photos.py card SRC rent-kids [--crop x,y,w,h]  # фото 3:4 для карточек и вкладок
 ```
@@ -96,5 +97,5 @@ python3 design/photos.py card SRC rent-kids [--crop x,y,w,h]  # фото 3:4 д�
 ## Сторонние ресурсы
 
 - Шрифты [Michroma](https://github.com/googlefonts/Michroma-font) (логотип), [Unbounded](https://github.com/googlefonts/unbounded) и [Inter](https://github.com/rsms/inter) — SIL Open Font License 1.1.
-- [Leaflet](https://leafletjs.com) — BSD-2-Clause.
-- Картографические данные © участники [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- [MapLibre GL JS](https://maplibre.org), [PMTiles](https://github.com/protomaps/PMTiles) и стиль [Protomaps Basemaps](https://github.com/protomaps/basemaps) — BSD-3-Clause; шрифты Noto Sans для подписей — SIL OFL 1.1.
+- Картографические данные © участники [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.

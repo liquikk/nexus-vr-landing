@@ -1,12 +1,23 @@
 import { CONFIG } from '../config.js';
-import { recolor } from './map-palette.js';
 
-const LEAFLET_JS = 'assets/vendor/leaflet/leaflet.js';
-const LEAFLET_CSS = 'assets/vendor/leaflet/leaflet.css';
-// Standard OpenStreetMap tiles (no API key), recoloured into the site palette.
-const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+/*
+ * Vector map: MapLibre GL renders OpenStreetMap data from a small PMTiles
+ * extract of Shelekhov (assets/map/shelekhov.pmtiles) with a custom dark
+ * black-and-white style (assets/map/layers.json, built by design/map-style.mjs).
+ * Everything is served from this site: no API keys, no third-party tiles.
+ */
+const asset = (path) => new URL(path, document.baseURI).href;
+
+const MAPLIBRE_JS = 'assets/vendor/maplibre/maplibre-gl.mjs';
+const MAPLIBRE_WORKER = 'assets/vendor/maplibre/maplibre-gl-worker.mjs';
+const MAPLIBRE_CSS = 'assets/vendor/maplibre/maplibre-gl.css';
+const PMTILES_JS = 'assets/vendor/pmtiles/pmtiles.js';
+const TILES = 'assets/map/shelekhov.pmtiles';
+const LAYERS = 'assets/map/layers.json';
+
 const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a>';
+  '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · ' +
+  '<a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>';
 
 /** Lazily loads the interactive map when the contacts section approaches. */
 export function initMap() {
@@ -28,88 +39,63 @@ export function initMap() {
 }
 
 async function loadMap(container) {
-  await Promise.all([loadStyle(LEAFLET_CSS), loadScript(LEAFLET_JS)]);
-  const { L } = window;
-  const coords = CONFIG.club.coords;
+  const [maplibregl, layers] = await Promise.all([
+    import(asset(MAPLIBRE_JS)),
+    fetch(asset(LAYERS)).then((r) => r.json()),
+    loadStyle(asset(MAPLIBRE_CSS)),
+    loadScript(asset(PMTILES_JS)),
+  ]);
 
+  maplibregl.setWorkerUrl(asset(MAPLIBRE_WORKER));
+  const protocol = new window.pmtiles.Protocol();
+  maplibregl.addProtocol('pmtiles', protocol.tile);
+
+  const [lat, lon] = CONFIG.club.coords;
   container.querySelector('.map__placeholder')?.remove();
 
-  const map = L.map(container, {
-    center: coords,
-    zoom: 16,
-    scrollWheelZoom: false, // don't hijack page scrolling
-    zoomControl: false,
-    attributionControl: true,
+  const map = new maplibregl.Map({
+    container,
+    style: {
+      version: 8,
+      // Built as a string: new URL() would escape the {placeholders}.
+      glyphs: `${asset('assets/map/fonts/')}{fontstack}/{range}.pbf`,
+      sprite: asset('assets/map/sprites/black'),
+      sources: {
+        protomaps: { type: 'vector', url: `pmtiles://${asset(TILES)}`, attribution: ATTRIBUTION },
+      },
+      layers,
+    },
+    center: [lon, lat],
+    zoom: 15.4,
+    minZoom: 12,
+    maxZoom: 18,
+    maxBounds: [[103.99, 52.155], [104.2, 52.255]],
+    scrollZoom: false, // don't hijack page scrolling
+    dragRotate: false,
+    pitchWithRotate: false,
+    attributionControl: { compact: false },
   });
-  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
-  map.attributionControl.setPrefix(false);
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
 
-  createBrandTileLayer(L).addTo(map);
-
-  L.marker(coords, {
-    icon: L.divIcon({
-      className: 'pin-wrap',
-      html: '<div class="pin"><span></span></div><div class="pin__label">NEXUS</div>',
-      iconSize: [56, 56],
-      iconAnchor: [28, 28],
-    }),
-    title: 'VR-клуб NEXUS',
-    keyboard: false,
-  }).addTo(map);
+  const pin = document.createElement('div');
+  pin.className = 'pin-wrap';
+  pin.innerHTML = '<div class="pin"><span></span></div><div class="pin__label">NEXUS</div>';
+  new maplibregl.Marker({ element: pin }).setLngLat([lon, lat]).addTo(map);
 
   // On wide screens the contact card covers the left part of the map:
-  // shift the view so the pin sits in the visible area on the right.
+  // pad that side so the pin sits in the visible area.
   const recenter = () => {
-    map.setView(coords, map.getZoom(), { animate: false });
-    if (window.innerWidth > 900) {
-      map.panBy([-container.clientWidth * 0.2, 0], { animate: false });
-    }
+    const left = window.innerWidth > 900 ? container.clientWidth * 0.4 : 0;
+    map.jumpTo({ center: [lon, lat], padding: { left, top: 0, right: 0, bottom: 0 } });
   };
   recenter();
 
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      map.invalidateSize();
-      recenter();
-    }, 200);
+    resizeTimer = setTimeout(recenter, 200);
   });
-}
-
-/**
- * A grid layer that downloads each OSM tile, recolours it on a canvas and
- * draws the result. OSM serves tiles with CORS headers, so this is allowed.
- */
-function createBrandTileLayer(L) {
-  const BrandLayer = L.GridLayer.extend({
-    createTile(coords, done) {
-      const tile = document.createElement('canvas');
-      const size = this.getTileSize();
-      tile.width = size.x;
-      tile.height = size.y;
-
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.decoding = 'async';
-      img.onload = () => {
-        const ctx = tile.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, size.x, size.y);
-        try {
-          ctx.putImageData(recolor(ctx.getImageData(0, 0, size.x, size.y)), 0, 0);
-        } catch (error) {
-          // Tainted canvas: keep the original tile, the CSS fallback filter darkens it.
-          tile.classList.add('is-raw');
-        }
-        done(null, tile);
-      };
-      img.onerror = () => done(new Error('tile failed'), tile);
-      img.src = L.Util.template(TILES, { ...coords, s: 'a' });
-      return tile;
-    },
-  });
-
-  return new BrandLayer({ maxZoom: 19, attribution: ATTRIBUTION });
 }
 
 function showFallback(container) {
@@ -120,7 +106,7 @@ function showFallback(container) {
 }
 
 function loadScript(src) {
-  if (window.L) return Promise.resolve();
+  if (window.pmtiles) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
