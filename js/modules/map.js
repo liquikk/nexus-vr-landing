@@ -1,9 +1,13 @@
 import { CONFIG } from '../config.js';
 
-const LOADER_URL = 'https://maps.api.2gis.ru/2.0/loader.js?pkg=full';
-const TIMEOUT_MS = 10000;
+const LEAFLET_JS = 'assets/vendor/leaflet/leaflet.js';
+const LEAFLET_CSS = 'assets/vendor/leaflet/leaflet.css';
+// Standard OpenStreetMap tiles (no API key); a CSS filter turns them dark.
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a>';
 
-/** Lazily loads the interactive 2GIS map when the contacts section approaches. */
+/** Lazily loads the interactive map when the contacts section approaches. */
 export function initMap() {
   const container = document.getElementById('map');
   if (!container) return;
@@ -23,39 +27,44 @@ export function initMap() {
 }
 
 async function loadMap(container) {
-  await withTimeout(loadScript(LOADER_URL), TIMEOUT_MS);
-  await withTimeout(new Promise((resolve) => window.DG.then(resolve)), TIMEOUT_MS);
-
-  const { DG } = window;
+  await Promise.all([loadStyle(LEAFLET_CSS), loadScript(LEAFLET_JS)]);
+  const { L } = window;
   const coords = CONFIG.club.coords;
 
   container.querySelector('.map__placeholder')?.remove();
 
-  const map = DG.map(container, {
+  const map = L.map(container, {
     center: coords,
     zoom: 16,
-    scrollWheelZoom: false,
-    fullscreenControl: false,
-    poi: true,
+    scrollWheelZoom: false, // don't hijack page scrolling
+    zoomControl: false,
+    attributionControl: true,
   });
+  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
+  map.attributionControl.setPrefix(false);
 
-  DG.marker(coords, {
-    icon: DG.divIcon({
-      className: '',
-      html: '<div class="pin"><span></span></div>',
+  L.tileLayer(TILES, {
+    maxZoom: 19,
+    attribution: ATTRIBUTION,
+  }).addTo(map);
+
+  L.marker(coords, {
+    icon: L.divIcon({
+      className: 'pin-wrap',
+      html: '<div class="pin"><span></span></div><div class="pin__label">NEXUS</div>',
       iconSize: [56, 56],
       iconAnchor: [28, 28],
     }),
     title: 'VR-клуб NEXUS',
-  })
-    .addTo(map)
-    .bindPopup('<b>VR-клуб NEXUS</b><br>Култукский тракт, 14а');
+    keyboard: false,
+  }).addTo(map);
 
-  // On wide screens the contact card covers the left side: shift the pin right.
+  // On wide screens the contact card covers the left part of the map:
+  // shift the view so the pin sits in the visible area on the right.
   const recenter = () => {
     map.setView(coords, map.getZoom(), { animate: false });
     if (window.innerWidth > 900) {
-      map.panBy([-container.clientWidth * 0.22, 0], { animate: false });
+      map.panBy([-container.clientWidth * 0.2, 0], { animate: false });
     }
   };
   recenter();
@@ -78,7 +87,7 @@ function showFallback(container) {
 }
 
 function loadScript(src) {
-  if (window.DG) return Promise.resolve();
+  if (window.L) return Promise.resolve();
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = src;
@@ -89,9 +98,14 @@ function loadScript(src) {
   });
 }
 
-function withTimeout(promise, ms) {
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms)),
-  ]);
+function loadStyle(href) {
+  if (document.querySelector(`link[href="${href}"]`)) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.onload = resolve;
+    link.onerror = () => reject(new Error(`Failed to load ${href}`));
+    document.head.append(link);
+  });
 }
