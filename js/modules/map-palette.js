@@ -1,5 +1,5 @@
 /**
- * Recolours OpenStreetMap tiles into the site palette, pixel by pixel.
+ * Recolours OpenStreetMap tiles into a dark black-and-white map, pixel by pixel.
  *
  * Neutral (grey/beige) pixels are mapped by brightness along a custom ramp:
  * dark text -> lavender labels, buildings -> deep violet, land -> near-black,
@@ -16,21 +16,21 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
 // Brightness (0..1) -> colour, for neutral pixels.
 const RAMP = [
-  [0.0, hex('#a69cc6')], // label text: soft lavender, not white
-  [0.45, hex('#6c6390')],
-  [0.7, hex('#221c38')],
-  [0.82, hex('#19152a')], // buildings
-  [0.875, hex('#131020')], // residential areas
-  [0.94, hex('#0c0a13')], // land
-  [0.975, hex('#1b1534')],
-  [1.0, hex('#3b2d72')], // streets: muted violet
+  [0.0, hex('#a3a3a8')], // label text: light grey
+  [0.45, hex('#6b6b71')],
+  [0.7, hex('#202024')],
+  [0.82, hex('#18181c')], // buildings
+  [0.875, hex('#121215')], // residential areas
+  [0.94, hex('#0b0b0d')], // land
+  [0.975, hex('#1c1c21')],
+  [1.0, hex('#38383f')], // streets
 ];
 
-const MAIN_ROAD = hex('#8c2f6e'); // orange / yellow OSM main roads, muted pink
-const FOOTPATH = hex('#1f1934'); // salmon dashed footpaths fade into the land
-const PARK = hex('#0d191d');
-const WATER = hex('#0f1b38');
-const HALO = hex('#0c0a13');
+const MAIN_ROAD = hex('#4a4a52'); // orange / yellow OSM main roads: a lighter grey
+const FOOTPATH = hex('#1a1a1e'); // salmon dashed footpaths fade into the land
+const PARK = hex('#101012');
+const WATER = hex('#16161a');
+const HALO = hex('#0b0b0d');
 const HALO_RADIUS = 2;
 
 const cache = new Map();
