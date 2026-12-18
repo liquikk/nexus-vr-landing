@@ -16,19 +16,20 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
 // Brightness (0..1) -> colour, for neutral pixels.
 const RAMP = [
-  [0.0, hex('#efe8ff')],
-  [0.45, hex('#b49cf5')],
-  [0.7, hex('#2d2350')],
-  [0.82, hex('#1d1733')],
-  [0.875, hex('#151122')],
-  [0.94, hex('#0c0a13')],
-  [0.975, hex('#2a1a52')],
-  [1.0, hex('#8c5cff')],
+  [0.0, hex('#a69cc6')], // label text: soft lavender, not white
+  [0.45, hex('#6c6390')],
+  [0.7, hex('#221c38')],
+  [0.82, hex('#19152a')], // buildings
+  [0.875, hex('#131020')], // residential areas
+  [0.94, hex('#0c0a13')], // land
+  [0.975, hex('#1b1534')],
+  [1.0, hex('#3b2d72')], // streets: muted violet
 ];
 
-const MAIN_ROAD = hex('#ff4fa3'); // orange / yellow OSM roads
-const PARK = hex('#0d1c22');
-const WATER = hex('#11224a');
+const MAIN_ROAD = hex('#8c2f6e'); // orange / yellow OSM main roads, muted pink
+const FOOTPATH = hex('#1f1934'); // salmon dashed footpaths fade into the land
+const PARK = hex('#0d191d');
+const WATER = hex('#0f1b38');
 const HALO = hex('#0c0a13');
 const HALO_RADIUS = 2;
 
@@ -73,10 +74,10 @@ function mapColor(r, g, b) {
     let target = null;
     let k = 0;
     if (hue < 65 || hue > 340) {
-      // Orange/yellow main roads; pale yellow area fills stay land.
+      // Orange/yellow main roads are light; salmon footpaths and tracks are
+      // darker and get almost hidden. Pale yellow area fills stay land.
       k = Math.min(1, Math.max(0, (chroma - 0.18) / 0.12));
-      const glow = Math.min(1, Math.max(0.45, (l - 0.6) / 0.3));
-      target = MAIN_ROAD.map((c) => c * glow);
+      target = l > 0.76 ? MAIN_ROAD : FOOTPATH;
     } else if (hue < 170) {
       k = Math.min(1, Math.max(0, (chroma - 0.06) / 0.12));
       target = PARK;
