@@ -22,12 +22,12 @@ const RAMP = [
   [0.82, hex('#18181c')], // buildings
   [0.875, hex('#121215')], // residential areas
   [0.94, hex('#0b0b0d')], // land
-  [0.975, hex('#1c1c21')],
-  [1.0, hex('#38383f')], // streets
+  [0.975, hex('#17171b')],
+  [1.0, hex('#2c2c32')], // streets
 ];
 
-const MAIN_ROAD = hex('#4a4a52'); // orange / yellow OSM main roads: a lighter grey
-const FOOTPATH = hex('#1a1a1e'); // salmon dashed footpaths fade into the land
+const MAIN_ROAD = hex('#3c3c44'); // orange / yellow OSM main roads: a lighter grey
+const FOOTPATH = hex('#0f0f12'); // salmon dashed footpaths fade into the land
 const PARK = hex('#101012');
 const WATER = hex('#16161a');
 const HALO = hex('#0b0b0d');
@@ -101,7 +101,9 @@ export function recolor(imageData) {
   const dark = new Uint8Array(w * h);
   for (let i = 0, p = 0; p < dark.length; i += 4, p += 1) {
     const l = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
-    if (l < 0.62) dark[p] = 1;
+    const chroma = (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2])) / 255;
+    // Labels are neutral dark pixels; coloured dashes (footpaths) are not text.
+    if (l < 0.62 && chroma < 0.15) dark[p] = 1;
   }
   const nearText = new Uint8Array(w * h);
   for (let y = 0; y < h; y += 1) {
