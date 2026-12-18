@@ -1,12 +1,11 @@
 /**
- * Native <dialog> handling: mobile menu, booking modal, photo lightbox.
- * Openers:  [data-menu-open], [data-booking="vr|ps5|rent"], [data-lightbox="src"]
+ * Native <dialog> handling: mobile menu and booking modal.
+ * Openers:  [data-menu-open], [data-booking="vr|ps5|rent"]
  * Closers:  [data-close] inside a dialog, click on the backdrop, Esc (native).
  */
 export function initDialogs() {
   const menu = document.getElementById('mobile-menu');
   const booking = document.getElementById('booking');
-  const lightbox = document.getElementById('lightbox');
 
   document.addEventListener('click', (event) => {
     const target = event.target;
@@ -27,15 +26,6 @@ export function initDialogs() {
       // Let the menu close first so the booking modal ends up on top.
       queueMicrotask(() => openBooking(booking, bookingBtn.dataset.booking));
       return;
-    }
-
-    const photo = target.closest('[data-lightbox]');
-    if (photo && lightbox) {
-      const img = lightbox.querySelector('img');
-      const source = photo.querySelector('img');
-      img.src = photo.dataset.lightbox;
-      img.alt = source?.alt ?? '';
-      lightbox.showModal();
     }
   });
 

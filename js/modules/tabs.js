@@ -10,6 +10,12 @@ export function initTabs() {
         t.tabIndex = selected ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
       });
+      // Optional illustrations bound to a tab via [data-tab-art="<tab id>"].
+      document.querySelectorAll('[data-tab-art]').forEach((art) => {
+        if (tabs.some((t) => t.id === art.dataset.tabArt)) {
+          art.classList.toggle('is-active', art.dataset.tabArt === tab.id);
+        }
+      });
       if (focus) tab.focus();
     };
 

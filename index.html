@@ -27,9 +27,9 @@
 
   <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=2"></script>
 
   <script type="application/ld+json">
   {
@@ -65,7 +65,7 @@
   <header class="header" data-header>
     <div class="container header__inner">
       <a href="#top" class="header__logo" aria-label="NEXUS — на главную">
-        <img src="assets/img/logo.webp" alt="NEXUS" width="600" height="133">
+        <img src="assets/img/logo.svg" alt="NEXUS" width="588" height="112">
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
@@ -92,7 +92,7 @@
   <!-- ============ MOBILE MENU ============ -->
   <dialog class="drawer" id="mobile-menu" aria-label="Меню">
     <div class="drawer__head">
-      <img src="assets/img/logo.webp" alt="NEXUS" width="600" height="133" class="drawer__logo">
+      <img src="assets/img/logo.svg" alt="NEXUS" width="588" height="112" class="drawer__logo">
       <button class="icon-btn" type="button" aria-label="Закрыть меню" data-close>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -122,6 +122,7 @@
         <span class="orb orb--violet"></span>
         <span class="orb orb--pink"></span>
         <span class="hero__grid"></span>
+        <canvas class="hero__canvas" data-hero-canvas></canvas>
       </div>
 
       <div class="container hero__inner">
@@ -153,22 +154,15 @@
           </ul>
         </div>
 
-        <div class="hero__visual">
-          <div class="hero__ring" aria-hidden="true"></div>
-          <picture>
-            <source type="image/avif" srcset="assets/img/hero-headset-600.avif 600w, assets/img/hero-headset-1000.avif 1000w" sizes="(max-width: 900px) 80vw, 560px">
-            <img class="hero__img" src="assets/img/hero-headset-1000.webp"
-                 srcset="assets/img/hero-headset-600.webp 600w, assets/img/hero-headset-1000.webp 1000w"
-                 sizes="(max-width: 900px) 80vw, 560px"
-                 width="1000" height="1000" alt="Шлем виртуальной реальности" fetchpriority="high">
-          </picture>
-          <div class="float-card float-card--a" aria-hidden="true">
+        <div class="hero__visual" aria-hidden="true">
+          <img class="hero__mark" src="assets/img/logo-mark.svg" alt="" width="120" height="76">
+          <div class="float-card float-card--a">
             <strong>4</strong><span>VR-станции</span>
           </div>
-          <div class="float-card float-card--b" aria-hidden="true">
+          <div class="float-card float-card--b">
             <strong>PS5</strong><span>3 игровые зоны</span>
           </div>
-          <div class="float-card float-card--c" aria-hidden="true">
+          <div class="float-card float-card--c">
             <strong>5+</strong><span>лет — уже можно</span>
           </div>
         </div>
@@ -287,7 +281,7 @@
           <article class="event-card" data-reveal>
             <picture>
               <source type="image/avif" srcset="assets/img/rent-kids-480.avif 480w, assets/img/rent-kids-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
-              <img src="assets/img/rent-kids-800.webp" srcset="assets/img/rent-kids-480.webp 480w, assets/img/rent-kids-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1200" alt="Дети в VR-шлемах празднуют день рождения" loading="lazy">
+              <img src="assets/img/rent-kids-800.webp" srcset="assets/img/rent-kids-480.webp 480w, assets/img/rent-kids-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1067" alt="Неоновая вывеска: праздничный торт со свечами и воздушные шары" loading="lazy">
             </picture>
             <div class="event-card__body">
               <span class="tag">для детей</span>
@@ -298,7 +292,7 @@
           <article class="event-card" data-reveal>
             <picture>
               <source type="image/avif" srcset="assets/img/rent-adults-480.avif 480w, assets/img/rent-adults-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
-              <img src="assets/img/rent-adults-800.webp" srcset="assets/img/rent-adults-480.webp 480w, assets/img/rent-adults-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1200" alt="Взрослые празднуют день рождения в VR-клубе" loading="lazy">
+              <img src="assets/img/rent-adults-800.webp" srcset="assets/img/rent-adults-480.webp 480w, assets/img/rent-adults-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1067" alt="Неоновая вывеска: бокалы игристого и надпись VR" loading="lazy">
             </picture>
             <div class="event-card__body">
               <span class="tag">для взрослых</span>
@@ -309,7 +303,7 @@
           <article class="event-card" data-reveal>
             <picture>
               <source type="image/avif" srcset="assets/img/rent-party-480.avif 480w, assets/img/rent-party-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
-              <img src="assets/img/rent-party-800.webp" srcset="assets/img/rent-party-480.webp 480w, assets/img/rent-party-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1200" alt="Компания друзей играет в VR, PS5 и караоке" loading="lazy">
+              <img src="assets/img/rent-party-800.webp" srcset="assets/img/rent-party-480.webp 480w, assets/img/rent-party-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1067" alt="Неоновая вывеска: диско-шар и ноты" loading="lazy">
             </picture>
             <div class="event-card__body">
               <span class="tag">любой повод</span>
@@ -438,25 +432,19 @@
             </div>
           </div>
 
-          <div class="gallery" data-reveal>
-            <button class="gallery__item gallery__item--tall" type="button" data-lightbox="assets/img/gallery-neon-800.webp" aria-label="Открыть фото: неоновая вывеска в игровой зоне">
-              <picture>
-                <source type="image/avif" srcset="assets/img/gallery-neon-480.avif">
-                <img src="assets/img/gallery-neon-480.webp" width="480" height="640" alt="Неоновая вывеска в игровой зоне клуба" loading="lazy">
-              </picture>
-            </button>
-            <button class="gallery__item" type="button" data-lightbox="assets/img/gallery-vr-800.webp" aria-label="Открыть фото: игра в VR и шахматы">
-              <picture>
-                <source type="image/avif" srcset="assets/img/gallery-vr-480.avif">
-                <img src="assets/img/gallery-vr-480.webp" width="480" height="640" alt="Гости играют в VR и шахматы" loading="lazy">
-              </picture>
-            </button>
-            <button class="gallery__item" type="button" data-lightbox="assets/img/gallery-party-800.webp" aria-label="Открыть фото: празднование дня рождения">
-              <picture>
-                <source type="image/avif" srcset="assets/img/gallery-party-480.avif">
-                <img src="assets/img/gallery-party-480.webp" width="480" height="720" alt="Празднование дня рождения в клубе" loading="lazy">
-              </picture>
-            </button>
+          <div class="games__art" data-reveal>
+            <picture class="games__art-item is-active" data-tab-art="tab-vr">
+              <source type="image/avif" srcset="assets/img/games-vr-480.avif 480w, assets/img/games-vr-800.avif 800w" sizes="(max-width: 900px) 92vw, 560px">
+              <img src="assets/img/games-vr-800.webp" srcset="assets/img/games-vr-480.webp 480w, assets/img/games-vr-800.webp 800w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="1067" alt="Неоновая вывеска: VR-шлем и контроллеры" loading="lazy">
+            </picture>
+            <picture class="games__art-item" data-tab-art="tab-ps">
+              <source type="image/avif" srcset="assets/img/games-console-480.avif 480w, assets/img/games-console-800.avif 800w" sizes="(max-width: 900px) 92vw, 560px">
+              <img src="assets/img/games-console-800.webp" srcset="assets/img/games-console-480.webp 480w, assets/img/games-console-800.webp 800w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="1067" alt="Неоновая вывеска: геймпад и надпись VS" loading="lazy">
+            </picture>
+            <picture class="games__art-item" data-tab-art="tab-board">
+              <source type="image/avif" srcset="assets/img/games-board-480.avif 480w, assets/img/games-board-800.avif 800w" sizes="(max-width: 900px) 92vw, 560px">
+              <img src="assets/img/games-board-800.webp" srcset="assets/img/games-board-480.webp 480w, assets/img/games-board-800.webp 800w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="1067" alt="Неоновая вывеска: микрофон и игральные кости" loading="lazy">
+            </picture>
           </div>
         </div>
       </div>
@@ -564,7 +552,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <img src="assets/img/logo-full.webp" alt="NEXUS — клуб виртуальной реальности и консолей" width="600" height="100" loading="lazy">
+        <img src="assets/img/logo.svg" alt="NEXUS" width="588" height="112" loading="lazy">
         <p class="muted">Первый клуб виртуальной реальности в Шелехове</p>
       </div>
       <nav class="footer__nav" aria-label="Навигация в подвале">
@@ -671,14 +659,6 @@
         <button class="btn btn--ghost" type="button" data-close>Отлично</button>
       </div>
     </div>
-  </dialog>
-
-  <!-- ============ LIGHTBOX ============ -->
-  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фото">
-    <button class="icon-btn lightbox__close" type="button" aria-label="Закрыть" data-close>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <img alt="">
   </dialog>
 
   <!-- ============ TOAST ============ -->
