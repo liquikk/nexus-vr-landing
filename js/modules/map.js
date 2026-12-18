@@ -1,8 +1,9 @@
 import { CONFIG } from '../config.js';
+import { recolor } from './map-palette.js';
 
 const LEAFLET_JS = 'assets/vendor/leaflet/leaflet.js';
 const LEAFLET_CSS = 'assets/vendor/leaflet/leaflet.css';
-// Standard OpenStreetMap tiles (no API key); a CSS filter turns them dark.
+// Standard OpenStreetMap tiles (no API key), recoloured into the site palette.
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a>';
@@ -43,10 +44,7 @@ async function loadMap(container) {
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Приблизить', zoomOutTitle: 'Отдалить' }).addTo(map);
   map.attributionControl.setPrefix(false);
 
-  L.tileLayer(TILES, {
-    maxZoom: 19,
-    attribution: ATTRIBUTION,
-  }).addTo(map);
+  createBrandTileLayer(L).addTo(map);
 
   L.marker(coords, {
     icon: L.divIcon({
@@ -77,6 +75,41 @@ async function loadMap(container) {
       recenter();
     }, 200);
   });
+}
+
+/**
+ * A grid layer that downloads each OSM tile, recolours it on a canvas and
+ * draws the result. OSM serves tiles with CORS headers, so this is allowed.
+ */
+function createBrandTileLayer(L) {
+  const BrandLayer = L.GridLayer.extend({
+    createTile(coords, done) {
+      const tile = document.createElement('canvas');
+      const size = this.getTileSize();
+      tile.width = size.x;
+      tile.height = size.y;
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.decoding = 'async';
+      img.onload = () => {
+        const ctx = tile.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, size.x, size.y);
+        try {
+          ctx.putImageData(recolor(ctx.getImageData(0, 0, size.x, size.y)), 0, 0);
+        } catch (error) {
+          // Tainted canvas: keep the original tile, the CSS fallback filter darkens it.
+          tile.classList.add('is-raw');
+        }
+        done(null, tile);
+      };
+      img.onerror = () => done(new Error('tile failed'), tile);
+      img.src = L.Util.template(TILES, { ...coords, s: 'a' });
+      return tile;
+    },
+  });
+
+  return new BrandLayer({ maxZoom: 19, attribution: ATTRIBUTION });
 }
 
 function showFallback(container) {

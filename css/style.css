@@ -746,7 +746,7 @@ select.input option { background: var(--surface); }
 .map__placeholder p { margin-left: 40%; }
 /* Leaflet overrides (dark basemap, neon controls) */
 .map .leaflet-container { background: var(--bg-2); font-family: var(--font-body); }
-.map .leaflet-tile-pane { filter: invert(1) hue-rotate(200deg) brightness(.95) contrast(.9) saturate(.55); }
+.map .leaflet-tile.is-raw { filter: invert(1) hue-rotate(200deg) brightness(.95) contrast(.9) saturate(.55); }
 .map .leaflet-overlay-pane::before { content: none; }
 .map .leaflet-control-zoom { border: 1px solid var(--line-strong) !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .8) !important; margin: 0 20px 28px 0 !important; }
 .map .leaflet-control-zoom a { width: 40px !important; height: 40px !important; line-height: 38px !important; background: rgb(21 18 31 / .9) !important; color: var(--text) !important; border-color: var(--line) !important; }
