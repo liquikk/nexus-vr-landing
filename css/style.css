@@ -981,6 +981,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .contacts { flex-direction: column; align-items: stretch; min-height: 0; }
   .map { position: relative; inset: auto; height: 420px; z-index: 0; }
   .map.maplibregl-map { position: relative; }
+  /* the contact card overlaps the bottom of the map: keep controls on top */
+  .map .maplibregl-ctrl-bottom-right { top: 70px; bottom: auto; }
+  .map .maplibregl-ctrl-group { margin: 0 14px 8px 0 !important; }
   .map::after { background: linear-gradient(180deg, var(--bg) 0%, transparent 15%, transparent 80%, var(--bg) 100%); }
   .map__placeholder p { margin-left: 0; }
   .contacts__overlay { margin-top: -80px; padding-bottom: var(--section-y); }
