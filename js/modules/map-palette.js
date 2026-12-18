@@ -6,6 +6,10 @@
  * white streets -> neon violet. Coloured pixels (orange main roads, green
  * parks, blue water) are blended towards their own brand colours by chroma,
  * which keeps anti-aliased edges smooth.
+ *
+ * Text labels in OSM have white halos, the same white as streets. Light
+ * pixels close to dark text pixels are therefore treated as halo and turned
+ * into a dark backing, so labels read as clean lavender text.
  */
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -25,6 +29,8 @@ const RAMP = [
 const MAIN_ROAD = hex('#ff4fa3'); // orange / yellow OSM roads
 const PARK = hex('#0d1c22');
 const WATER = hex('#11224a');
+const HALO = hex('#0c0a13');
+const HALO_RADIUS = 2;
 
 const cache = new Map();
 
@@ -88,12 +94,46 @@ function mapColor(r, g, b) {
 
 /** Recolours ImageData in place. */
 export function recolor(imageData) {
-  const d = imageData.data;
-  for (let i = 0; i < d.length; i += 4) {
-    const [r, g, b] = mapColor(d[i], d[i + 1], d[i + 2]);
-    d[i] = r;
-    d[i + 1] = g;
-    d[i + 2] = b;
+  const { data: d, width: w, height: h } = imageData;
+
+  // Mark dark (text) pixels, then dilate the mask to find the halo zone.
+  const dark = new Uint8Array(w * h);
+  for (let i = 0, p = 0; p < dark.length; i += 4, p += 1) {
+    const l = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+    if (l < 0.62) dark[p] = 1;
+  }
+  const nearText = new Uint8Array(w * h);
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      if (!dark[y * w + x]) continue;
+      for (let dy = -HALO_RADIUS; dy <= HALO_RADIUS; dy += 1) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= h) continue;
+        for (let dx = -HALO_RADIUS; dx <= HALO_RADIUS; dx += 1) {
+          const xx = x + dx;
+          if (xx >= 0 && xx < w) nearText[yy * w + xx] = 1;
+        }
+      }
+    }
+  }
+
+  for (let i = 0, p = 0; i < d.length; i += 4, p += 1) {
+    const r = d[i];
+    const g = d[i + 1];
+    const b = d[i + 2];
+    let out;
+    if (nearText[p] && !dark[p]) {
+      // Halo or anti-aliased glyph edge: blend from text colour to the dark backing.
+      const l = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      const t = Math.min(1, Math.max(0, (l - 0.62) / 0.3));
+      const text = ramp(Math.min(l, 0.45));
+      out = text.map((c, k) => Math.round(c + (HALO[k] - c) * t));
+    } else {
+      out = mapColor(r, g, b);
+    }
+    d[i] = out[0];
+    d[i + 1] = out[1];
+    d[i + 2] = out[2];
   }
   return imageData;
 }

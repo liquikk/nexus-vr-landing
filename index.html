@@ -27,9 +27,9 @@
 
   <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="js/main.js?v=4"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 
   <script type="application/ld+json">
   {
@@ -159,11 +159,10 @@
         </div>
 
         <div class="hero__visual" aria-hidden="true">
-          <picture class="hero__photo">
-            <source type="image/avif" srcset="assets/img/hero-player-640.avif 640w, assets/img/hero-player-1000.avif 1000w" sizes="(max-width: 900px) 70vw, 420px">
-            <img src="assets/img/hero-player-1000.webp" srcset="assets/img/hero-player-640.webp 640w, assets/img/hero-player-1000.webp 1000w" sizes="(max-width: 900px) 70vw, 420px" width="1000" height="1000" alt="" fetchpriority="high">
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-headset-600.avif 600w, assets/img/hero-headset-1000.avif 1000w" sizes="(max-width: 900px) 60vw, 380px">
+            <img class="hero__headset" src="assets/img/hero-headset-1000.webp" srcset="assets/img/hero-headset-600.webp 600w, assets/img/hero-headset-1000.webp 1000w" sizes="(max-width: 900px) 60vw, 380px" width="1000" height="1000" alt="" fetchpriority="high">
           </picture>
-          <img class="hero__cutout" src="assets/img/hero-player-cut.webp" width="1000" height="1000" alt="" fetchpriority="high">
           <div class="float-card float-card--a">
             <strong>4</strong><span>VR-станции</span>
           </div>
@@ -287,10 +286,7 @@
 
         <div class="rent__grid">
           <article class="event-card" data-reveal>
-            <picture>
-              <source type="image/avif" srcset="assets/img/rent-kids-480.avif 480w, assets/img/rent-kids-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
-              <img src="assets/img/rent-kids-800.webp" srcset="assets/img/rent-kids-480.webp 480w, assets/img/rent-kids-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1067" alt="Дети в VR-шлемах радуются на дне рождения" loading="lazy">
-            </picture>
+            <div class="event-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 2.5 1 4 0s2.5-1 4 0 2.5 1 4 0 1.5-1 2 0"/><path d="M12 12V9M8 12V9M16 12V9"/><path d="M12 6.5c-.8-.8-.8-1.7 0-3 .8 1.3.8 2.2 0 3zM8 6.5c-.8-.8-.8-1.7 0-3 .8 1.3.8 2.2 0 3zM16 6.5c-.8-.8-.8-1.7 0-3 .8 1.3.8 2.2 0 3z"/></svg></div>
             <div class="event-card__body">
               <span class="tag">для детей</span>
               <h3>Детские дни рождения</h3>
@@ -298,10 +294,7 @@
             </div>
           </article>
           <article class="event-card" data-reveal>
-            <picture>
-              <source type="image/avif" srcset="assets/img/rent-adults-480.avif 480w, assets/img/rent-adults-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
-              <img src="assets/img/rent-adults-800.webp" srcset="assets/img/rent-adults-480.webp 480w, assets/img/rent-adults-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1067" alt="Компания взрослых играет в VR, на PlayStation и поёт караоке" loading="lazy">
-            </picture>
+            <div class="event-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h5l-1 7a3 3 0 0 1-3 0z" transform="rotate(-12 10 6)"/><path d="M9 11l-1.5 8M5 20h5"/><path d="M11 3h5l-1 7a3 3 0 0 1-3 0z" transform="rotate(12 14 6) translate(1 0)"/><path d="M15.5 11l1.5 8M14 20h5"/><path d="M12 1.5v-1M9 1l-.7-.7M15 1l.7-.7"/></svg></div>
             <div class="event-card__body">
               <span class="tag">для взрослых</span>
               <h3>Взрослые дни рождения</h3>
@@ -309,10 +302,7 @@
             </div>
           </article>
           <article class="event-card" data-reveal>
-            <picture>
-              <source type="image/avif" srcset="assets/img/rent-party-480.avif 480w, assets/img/rent-party-800.avif 800w" sizes="(max-width: 700px) 92vw, 400px">
-              <img src="assets/img/rent-party-800.webp" srcset="assets/img/rent-party-480.webp 480w, assets/img/rent-party-800.webp 800w" sizes="(max-width: 700px) 92vw, 400px" width="800" height="1067" alt="Вечеринка в клубе: VR, геймпады и караоке" loading="lazy">
-            </picture>
+            <div class="event-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3"/><circle cx="12" cy="11" r="6"/><path d="M6.5 9h11M6.5 13h11M12 5c-2 2-2 10 0 12M12 5c2 2 2 10 0 12"/><path d="M3 20l2-2M21 20l-2-2M2 14h1.5M20.5 14H22"/></svg></div>
             <div class="event-card__body">
               <span class="tag">любой повод</span>
               <h3>Развлекательные мероприятия</h3>
@@ -441,18 +431,33 @@
           </div>
 
           <div class="games__art" data-reveal>
-            <picture class="games__art-item is-active" data-tab-art="tab-vr">
-              <source type="image/avif" srcset="assets/img/games-vr-480.avif 480w, assets/img/games-vr-800.avif 800w" sizes="(max-width: 900px) 92vw, 560px">
-              <img src="assets/img/games-vr-800.webp" srcset="assets/img/games-vr-480.webp 480w, assets/img/games-vr-800.webp 800w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="1067" alt="Гость в VR-шлеме в игровой зоне" loading="lazy">
-            </picture>
-            <picture class="games__art-item" data-tab-art="tab-ps">
-              <source type="image/avif" srcset="assets/img/games-console-480.avif 480w, assets/img/games-console-800.avif 800w" sizes="(max-width: 900px) 92vw, 560px">
-              <img src="assets/img/games-console-800.webp" srcset="assets/img/games-console-480.webp 480w, assets/img/games-console-800.webp 800w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="1067" alt="Неоновая вывеска PlayStation в игровой зоне клуба" loading="lazy">
-            </picture>
-            <picture class="games__art-item" data-tab-art="tab-board">
-              <source type="image/avif" srcset="assets/img/games-board-480.avif 480w, assets/img/games-board-800.avif 800w" sizes="(max-width: 900px) 92vw, 560px">
-              <img src="assets/img/games-board-800.webp" srcset="assets/img/games-board-480.webp 480w, assets/img/games-board-800.webp 800w" sizes="(max-width: 900px) 92vw, 560px" width="800" height="1067" alt="Гости играют в шахматы и VR" loading="lazy">
-            </picture>
+            <div class="games__panel is-active" data-tab-art="tab-vr">
+              <span class="games__panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-3l-1.5-2.5h-3L9 17H6a3 3 0 0 1-3-3z"/></svg></span>
+              <p class="games__panel-title">VR-станции</p>
+              <dl class="games__panel-stats">
+                <div><dt>4</dt><dd>станции Oculus Quest 2</dd></div>
+                <div><dt>от 150 ₽</dt><dd>за 10 минут игры</dd></div>
+                <div><dt>5+</dt><dd>лет — уже можно играть</dd></div>
+              </dl>
+            </div>
+            <div class="games__panel" data-tab-art="tab-ps">
+              <span class="games__panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 10.5v3M5.5 12h3"/></svg></span>
+              <p class="games__panel-title">PlayStation 5</p>
+              <dl class="games__panel-stats">
+                <div><dt>3</dt><dd>игровые зоны</dd></div>
+                <div><dt>200 ₽</dt><dd>за час игры</dd></div>
+                <div><dt>650 ₽</dt><dd>за 4 часа — выгоднее всего</dd></div>
+              </dl>
+            </div>
+            <div class="games__panel" data-tab-art="tab-board">
+              <span class="games__panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span>
+              <p class="games__panel-title">Настолки и караоке</p>
+              <dl class="games__panel-stats">
+                <div><dt>10+</dt><dd>настольных игр</dd></div>
+                <div><dt>1</dt><dd>караоке-зона с микрофонами</dd></div>
+                <div><dt>2–4 ч</dt><dd>аренда всего клуба для праздника</dd></div>
+              </dl>
+            </div>
           </div>
         </div>
       </div>

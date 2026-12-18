@@ -1,14 +1,11 @@
 /**
- * Hero "portal" scene on <canvas>: a glowing ring framing the hero photo,
- * soft twinkling sparks around it and a synthwave grid floor rolling towards
- * the viewer. The portal follows the .hero__visual box; the mouse adds a light
- * parallax (also exposed to CSS as --px / --py for the photo layers).
+ * Hero "portal" scene on <canvas>: a glowing ring around the floating VR
+ * headset and a synthwave grid floor rolling towards the viewer. The portal
+ * follows the .hero__visual box; the mouse adds a light parallax (also exposed
+ * to CSS as --px / --py for the headset).
  * Respects prefers-reduced-motion (draws one still frame) and pauses when the
  * hero is off-screen or the tab is hidden.
  */
-const COLORS = ['#2fe0ff', '#3d8bff', '#a35bff', '#ff3d9a', '#ffffff'];
-const SPARK_COUNT = 46;
-
 export function initHero() {
   const canvas = document.querySelector('[data-hero-canvas]');
   const hero = canvas?.closest('.hero');
@@ -22,19 +19,7 @@ export function initHero() {
     cx: 0, cy: 0, r: 0, // portal centre and radius (CSS px)
     mx: 0, my: 0, px: 0, py: 0, // mouse target / eased parallax
     t: 0, last: 0, running: false, visible: true,
-    sparks: [],
   };
-
-  for (let i = 0; i < SPARK_COUNT; i += 1) {
-    state.sparks.push({
-      a: Math.random() * Math.PI * 2, // angle around the ring
-      d: 1.12 + Math.random() * 0.75, // distance in ring radii
-      v: (Math.random() - 0.5) * 0.00012, // angular speed
-      size: 0.6 + Math.random() * 1.6,
-      phase: Math.random() * Math.PI * 2,
-      c: COLORS[(Math.random() * COLORS.length) | 0],
-    });
-  }
 
   function measure() {
     const rect = hero.getBoundingClientRect();
@@ -87,25 +72,6 @@ export function initHero() {
     ctx.lineWidth = 1.2;
     ctx.stroke();
     ctx.restore();
-  }
-
-  function drawSparks(cx, cy, dt) {
-    for (const p of state.sparks) {
-      p.a += p.v * dt;
-      const x = cx + Math.cos(p.a) * p.d * state.r;
-      const y = cy + Math.sin(p.a) * p.d * state.r * 0.92;
-      const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(state.t * 0.0018 + p.phase));
-      ctx.globalAlpha = twinkle * 0.8;
-      ctx.fillStyle = p.c;
-      ctx.beginPath();
-      ctx.arc(x, y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = twinkle * 0.18;
-      ctx.beginPath();
-      ctx.arc(x, y, p.size * 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
   }
 
   function drawPortal(cx, cy) {
@@ -170,7 +136,6 @@ export function initHero() {
     ctx.clearRect(0, 0, state.w, state.h);
     drawGrid(state.cx - state.px * 10, cy);
     drawPortal(cx, cy);
-    drawSparks(cx, cy, dt);
     anchor.style.setProperty('--px', state.px.toFixed(3));
     anchor.style.setProperty('--py', state.py.toFixed(3));
 
