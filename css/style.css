@@ -352,15 +352,16 @@ svg[viewBox="0 0 24 24"] {
 }
 .hero__inner {
   flex: 1;
-  display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px;
+  display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 40px;
   padding-block: 24px 56px;
 }
 .hero__content, .hero__visual { min-width: 0; }
+.hero__content { container-type: inline-size; }
 .hero__title {
   margin-block: 24px 24px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+  font-size: clamp(1.5rem, 8.4cqi, 4.6rem);
   line-height: 1.02;
   letter-spacing: -.02em;
   text-transform: uppercase;
@@ -386,7 +387,6 @@ svg[viewBox="0 0 24 24"] {
 .hero__img {
   position: relative;
   width: 100%;
-  scale: 1.12;
   transform: scaleX(-1);
   filter: drop-shadow(0 30px 60px rgb(155 61 255 / .45)) drop-shadow(0 0 2px rgb(255 255 255 / .2));
   animation: float 6s ease-in-out infinite;
@@ -957,7 +957,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .header__cta { display: none; }
   .header__logo img { width: 112px; }
   .hero__visual { max-width: 300px; }
-  .hero__title { font-size: clamp(1.6rem, 8.2vw, 2.4rem); }
   .float-card--b { right: -4px; }
   .float-card { padding: 8px 12px; border-radius: 14px; }
   .float-card strong { font-size: 1.1rem; }
