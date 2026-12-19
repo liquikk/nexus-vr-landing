@@ -18,7 +18,7 @@ export function initHours() {
     const hour = Number(parts.find((p) => p.type === 'hour').value);
     const open = hour >= opensAt && hour < closesAt;
 
-    badge.textContent = open ? `Открыто до ${pad(closesAt)}` : `Закрыто · откроемся в ${pad(opensAt)}`;
+    badge.textContent = open ? `Открыто до ${pad(closesAt)}` : `Откроемся в ${pad(opensAt)}`;
     badge.classList.toggle('is-closed', !open);
     badge.hidden = false;
   };

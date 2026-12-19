@@ -354,47 +354,45 @@ svg[viewBox="0 0 24 24"] {
 }
 .hero__lead { max-width: 520px; color: rgb(245 243 251 / .78); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-/* Opening hours: a glass pill with a neon clock and a live open/closed status. */
+/*
+ * Opening hours: one compact line on the text column, same height as the
+ * regular buttons (48px), same 36px rhythm as the gap above the CTA row.
+ */
 .hero__hours {
-  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 14px 20px;
-  margin-top: 40px; padding: 12px 22px 12px 12px;
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 48px; margin-top: 36px; padding: 0 18px 0 6px;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: rgb(21 18 31 / .55);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 20px 50px -25px rgb(155 61 255 / .8);
+  border: 1px solid var(--line);
+  background: rgb(21 18 31 / .5);
+  backdrop-filter: blur(10px);
+  font-size: .95rem; white-space: nowrap;
 }
 .hero__hours-icon {
   position: relative; display: grid; place-items: center; flex: none;
-  width: 52px; height: 52px; border-radius: 50%;
-  color: #fff; font-size: 1.5rem;
-  background: radial-gradient(circle, rgb(155 61 255 / .35), rgb(9 8 14 / .9) 70%);
+  width: 36px; height: 36px; border-radius: 50%;
+  color: #fff; font-size: 1.05rem;
+  background: rgb(155 61 255 / .18);
 }
 .hero__hours-icon::before {
-  /* gradient ring echoing the portal */
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
   background: conic-gradient(from 200deg, var(--blue), var(--violet), var(--pink), var(--blue));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
 }
-.hero__hours-icon svg { filter: drop-shadow(0 0 6px rgb(163 91 255 / .9)); }
-.hero__hours-text { display: grid; line-height: 1.15; }
-.hero__hours-label { color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.hero__hours-time { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: .02em; }
-.hero__hours-time i { font-style: normal; color: var(--pink); margin-inline: .15em; }
+.hero__hours-label { color: var(--muted); }
+.hero__hours-time { font-weight: 700; font-variant-numeric: tabular-nums; }
 .hero__hours-status {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 12px; border-radius: 999px;
-  font-size: .82rem; font-weight: 600; white-space: nowrap;
-  background: rgb(61 220 151 / .12); color: #7ff0c0;
-  border: 1px solid rgb(61 220 151 / .35);
+  margin-left: 6px; padding-left: 16px;
+  border-left: 1px solid var(--line-strong);
+  color: #7ff0c0; font-size: .88rem; font-weight: 500;
 }
 .hero__hours-status::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
   background: var(--success); box-shadow: 0 0 0 0 rgb(61 220 151 / .7);
   animation: pulse-green 2s infinite;
 }
-.hero__hours-status.is-closed { background: rgb(255 61 154 / .1); color: #ff9ccb; border-color: rgb(255 61 154 / .35); }
+.hero__hours-status.is-closed { color: #ff9ccb; }
 .hero__hours-status.is-closed::before { background: var(--pink); animation: none; }
 @keyframes pulse-green {
   70% { box-shadow: 0 0 0 8px rgb(61 220 151 / 0); }
@@ -1031,8 +1029,9 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   :root { --header-h: 64px; }
   .header__cta { display: none; }
-  .hero__hours { border-radius: 26px; padding: 12px 16px 14px 12px; width: 100%; }
-  .hero__hours-status { margin-left: 66px; }
+  .hero__hours { font-size: .88rem; padding-right: 14px; gap: 8px; }
+  .hero__hours-label { display: none; }
+  .hero__hours-status { padding-left: 12px; margin-left: 2px; font-size: .82rem; }
   .header__logo img { width: 128px; }
   .hero__visual { max-width: 300px; }
   .float-card--b { right: -4px; }
@@ -1057,6 +1056,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .booking__row--2 .field { grid-column: 1 / -1; }
   .tabs { display: flex; }
   .tabs__btn { flex: 1; padding-inline: .8em; font-size: .85rem; }
+}
+
+@media (max-width: 360px) {
+  .hero__hours-icon { display: none; }
+  .hero__hours { padding-left: 14px; }
 }
 
 /*
