@@ -68,12 +68,23 @@ export function initHero() {
 
     // All grid lines go into one path; it is stroked twice (wide + thin)
     // to fake a neon glow without the cost of shadowBlur.
-    const spread = state.w * 1.6;
     const offset = (state.t * 0.00035) % 1;
     ctx.beginPath();
-    for (let i = -18; i <= 18; i += 1) {
-      ctx.moveTo(cx + i * 8, horizon);
-      ctx.lineTo(cx + (i / 18) * spread, state.h);
+    // Converging lines in true perspective: they all point to a vanishing
+    // point a little above the horizon and are spaced evenly at the bottom.
+    // Enough of them are drawn to reach both screen edges right at the
+    // horizon, so the floor never ends at the sides.
+    const step = state.w * 0.09; // spacing at the bottom edge
+    const vy = horizon - floorH * 0.12; // vanishing point
+    const k = (horizon - vy) / (state.h - vy); // horizon-to-bottom spacing ratio
+    const reach = Math.max(cx, state.w - cx);
+    const count = Math.ceil(reach / (step * k)) + 1;
+    for (let i = -count; i <= count; i += 1) {
+      const xb = cx + i * step;
+      const xh = cx + i * step * k;
+      if ((xh < 0 && xb < 0) || (xh > state.w && xb > state.w)) continue;
+      ctx.moveTo(xh, horizon);
+      ctx.lineTo(xb, state.h);
     }
     for (let i = 0; i < 14; i += 1) {
       const p = (i + offset) / 14;
