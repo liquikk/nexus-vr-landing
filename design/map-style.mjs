@@ -1,6 +1,7 @@
-// Builds assets/map/layers.json: a dark black-and-white MapLibre style for the
-// Protomaps basemap, tuned to the site (near-black land, grey streets,
-// soft grey labels; footpaths, house numbers and road shields hidden).
+// Builds assets/map/layers.json: a dark MapLibre style for the Protomaps
+// basemap in the site palette (violet-tinted black land, muted violet streets,
+// pink main road with a soft neon glow, lavender labels; footpaths, house
+// numbers and road shields hidden).
 //
 //   npm i @protomaps/basemaps && node design/map-style.mjs
 import { writeFileSync } from 'node:fs';
@@ -9,36 +10,37 @@ import { layers, namedFlavor } from '@protomaps/basemaps';
 
 const base = namedFlavor('black');
 
+// Site palette: violet-tinted black, muted violet streets, pink main roads.
 const flavor = {
   ...base,
-  background: '#0b0b0d',
-  earth: '#0b0b0d',
-  park_a: '#0e0f10', park_b: '#0e0f10',
-  wood_a: '#0e0f10', wood_b: '#0e0f10',
-  scrub_a: '#0e0e10', scrub_b: '#0e0e10',
-  hospital: '#0d0d10', school: '#0d0d10', industrial: '#0c0c0e',
-  pedestrian: '#0d0d0f', aerodrome: '#0d0d0f', zoo: '#0d0d0f', military: '#0c0c0e',
-  sand: '#0d0d0f', beach: '#0d0d0f', glacier: '#0d0d0f',
-  water: '#121217',
-  buildings: '#16161a',
-  pier: '#0b0b0d',
+  background: '#0a0910',
+  earth: '#0a0910',
+  park_a: '#0c0f14', park_b: '#0c0f14',
+  wood_a: '#0c0f14', wood_b: '#0c0f14',
+  scrub_a: '#0c0e13', scrub_b: '#0c0e13',
+  hospital: '#0d0b15', school: '#0d0b15', industrial: '#0b0a11',
+  pedestrian: '#0c0b13', aerodrome: '#0c0b13', zoo: '#0c0b13', military: '#0b0a11',
+  sand: '#0c0b13', beach: '#0c0b13', glacier: '#0c0b13',
+  water: '#0f1530',
+  buildings: '#17132a',
+  pier: '#0a0910',
 
-  // Streets: quiet greys, no casings so lines stay clean.
-  other: '#141417', minor_service: '#18181c',
-  minor_a: '#222227', minor_b: '#1c1c20',
-  link: '#26262c', major: '#2e2e35', highway: '#3a3a42',
-  minor_service_casing: '#0b0b0d', minor_casing: '#0b0b0d', link_casing: '#0b0b0d',
-  major_casing_early: '#0b0b0d', major_casing_late: '#0b0b0d',
-  highway_casing_early: '#0b0b0d', highway_casing_late: '#0b0b0d',
-  bridges_minor: '#222227', bridges_link: '#26262c', bridges_major: '#2e2e35', bridges_highway: '#3a3a42',
-  railway: '#1d1d22',
+  // Streets: no casings so lines stay clean.
+  other: '#141024', minor_service: '#191430',
+  minor_a: '#251d45', minor_b: '#1f183a',
+  link: '#2d2252', major: '#4a2a73', highway: '#7a2d66',
+  minor_service_casing: '#0a0910', minor_casing: '#0a0910', link_casing: '#0a0910',
+  major_casing_early: '#0a0910', major_casing_late: '#0a0910',
+  highway_casing_early: '#0a0910', highway_casing_late: '#0a0910',
+  bridges_minor: '#251d45', bridges_link: '#2d2252', bridges_major: '#4a2a73', bridges_highway: '#7a2d66',
+  railway: '#1d1830',
 
-  // Labels.
-  roads_label_minor: '#6e6e78', roads_label_minor_halo: '#0b0b0d',
-  roads_label_major: '#8a8a94', roads_label_major_halo: '#0b0b0d',
-  subplace_label: '#77777f', subplace_label_halo: '#0b0b0d',
-  city_label: '#a0a0aa', city_label_halo: '#0b0b0d',
-  address_label: '#4a4a52', address_label_halo: '#0b0b0d',
+  // Labels: soft lavender with dark halos.
+  roads_label_minor: '#7b729c', roads_label_minor_halo: '#0a0910',
+  roads_label_major: '#a197c4', roads_label_major_halo: '#0a0910',
+  subplace_label: '#857ca8', subplace_label_halo: '#0a0910',
+  city_label: '#b3a9d6', city_label_halo: '#0a0910',
+  address_label: '#4d4566', address_label_halo: '#0a0910',
 };
 
 const HIDDEN = [
@@ -47,7 +49,32 @@ const HIDDEN = [
   'roads_oneway', 'roads_shields', 'address_label', 'boundaries', 'boundaries_country',
 ];
 
-const result = layers('protomaps', flavor, { lang: 'ru' }).filter((l) => !HIDDEN.includes(l.id));
+let result = layers('protomaps', flavor, { lang: 'ru' }).filter((l) => !HIDDEN.includes(l.id));
+
+// ['interpolate', curve, ['zoom'], z1, v1, z2, v2, ...] -> values multiplied by k.
+const scaleStops = (expr, k) =>
+  Array.isArray(expr) && expr[0] === 'interpolate'
+    ? expr.map((v, i) => (i > 2 && i % 2 === 0 ? v * k : v))
+    : typeof expr === 'number' ? expr * k : expr;
+
+// Neon glow: a wide, blurred copy under major roads and highways.
+const GLOW = { roads_major: '#9b3dff', roads_highway: '#ff3d9a' };
+result = result.flatMap((layer) => {
+  if (!GLOW[layer.id]) return [layer];
+  const width = layer.paint['line-width'];
+  const glow = {
+    ...layer,
+    id: `${layer.id}_glow`,
+    paint: {
+      'line-color': GLOW[layer.id],
+      'line-opacity': 0.28,
+      'line-blur': ['interpolate', ['linear'], ['zoom'], 12, 3, 17, 10],
+      // Zoom expressions must stay top-level, so scale the stops themselves.
+      'line-width': scaleStops(width, 3.2),
+    },
+  };
+  return [glow, layer];
+});
 
 const out = fileURLToPath(new URL('../assets/map/layers.json', import.meta.url));
 writeFileSync(out, JSON.stringify(result));

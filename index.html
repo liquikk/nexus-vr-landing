@@ -27,9 +27,9 @@
 
   <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="js/main.js?v=10"></script>
+  <script type="module" src="js/main.js?v=11"></script>
 
   <script type="application/ld+json">
   {
@@ -139,20 +139,16 @@
             </button>
             <a class="btn btn--ghost btn--lg" href="#prices">Смотреть цены</a>
           </div>
-          <dl class="hero__stats">
-            <div>
-              <dt>от 150&nbsp;₽</dt>
-              <dd>10 минут в VR</dd>
+          <div class="hero__hours" data-hours>
+            <span class="hero__hours-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div class="hero__hours-text">
+              <span class="hero__hours-label">Ежедневно</span>
+              <span class="hero__hours-time">12:00 <i>—</i> 21:00</span>
             </div>
-            <div>
-              <dt>5+</dt>
-              <dd>лет — уже можно</dd>
-            </div>
-            <div>
-              <dt>12–21</dt>
-              <dd>ежедневно</dd>
-            </div>
-          </dl>
+            <span class="hero__hours-status" data-hours-status hidden></span>
+          </div>
         </div>
 
         <div class="hero__visual" aria-hidden="true">

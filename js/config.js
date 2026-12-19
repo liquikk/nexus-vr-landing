@@ -13,5 +13,6 @@ export const CONFIG = {
     coords: [52.2064, 104.0898],
     opensAt: 12,
     closesAt: 21,
+    timeZone: 'Asia/Irkutsk',
   },
 };
